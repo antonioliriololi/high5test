@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test de Fortalezas HIGH5 — Español</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --yellow:#F5C518;--yellow-dk:#d4a800;
+  --bg:#f7f7f5;--card:#ffffff;
+  --text:#1a1a1a;--muted:#6b7280;--light:#e5e7eb;
+  --green:#22c77a;--green-lt:#D1F5E5;
+  --blue-lt:#D6E8F5;--yellow-lt:#FFF3C4;--pink-lt:#F5D6DC;--teal-lt:#D6EDE8;
+  --r:16px;
+}
+html,body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100%}
+a{text-decoration:none}
+
+/* ─── HEADER ─────────────────────────────────────── */
+.site-header{background:#fff;border-bottom:1px solid var(--light);padding:0 32px;height:60px;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:100}
+.logo{font-size:20px;font-weight:700;letter-spacing:1px;display:flex;align-items:center;gap:4px}
+.logo .five{background:var(--yellow);border:2px solid #111;border-radius:4px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+
+/* ─── PROGRESS ───────────────────────────────────── */
+.prog-wrap{max-width:800px;margin:20px auto 0;padding:0 24px}
+.prog-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+.prog-bar{height:5px;background:var(--green-lt);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:var(--green);border-radius:99px;transition:width .35s ease}
+
+/* ─── SCREENS ────────────────────────────────────── */
+.screen{display:none}
+.screen.active{display:block}
+
+/* ─── INTRO ──────────────────────────────────────── */
+#s-intro{min-height:calc(100vh - 60px);display:none;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px;text-align:center}
+#s-intro.active{display:flex}
+#s-intro h1{font-size:clamp(28px,4vw,44px);font-weight:700;margin-bottom:12px}
+#s-intro p{font-size:16px;color:var(--muted);max-width:480px;line-height:1.6;margin-bottom:36px}
+.intro-stats{display:flex;gap:20px;margin-bottom:40px;flex-wrap:wrap;justify-content:center}
+.istat{background:#fff;border:1px solid var(--light);border-radius:14px;padding:18px 28px;text-align:center}
+.istat-n{font-size:30px;font-weight:700}
+.istat-l{font-size:13px;color:var(--muted)}
+.btn-start{height:58px;padding:0 56px;border-radius:99px;border:none;background:var(--yellow);font-family:'DM Sans',sans-serif;font-size:17px;font-weight:700;color:#111;cursor:pointer;box-shadow:0 4px 18px rgba(245,197,24,.35);transition:transform .12s,box-shadow .12s}
+.btn-start:hover{transform:scale(1.03);box-shadow:0 6px 24px rgba(245,197,24,.5)}
+
+/* ─── TEST ───────────────────────────────────────── */
+#s-test{display:none}
+#s-test.active{display:block}
+.test-main{max-width:900px;margin:0 auto;padding:72px 40px 60px;min-height:calc(100vh - 130px);display:flex;flex-direction:column;justify-content:center}
+.q-text{font-size:clamp(22px,3.2vw,34px);font-weight:700;line-height:1.3;margin-bottom:56px;max-width:820px}
+.slider-labels{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:16px}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:99px;outline:none;cursor:pointer;background:linear-gradient(to right,var(--green) 0%,var(--green) var(--pct,50%),var(--green-lt) var(--pct,50%),var(--green-lt) 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:#3DD0FF;border:3px solid #fff;box-shadow:0 2px 8px rgba(61,208,255,.45);cursor:pointer;transition:transform .12s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#3DD0FF;border:3px solid #fff;cursor:pointer}
+.tooltip-box{background:#f3f4f6;border-radius:12px;padding:14px 40px 14px 16px;font-size:14px;line-height:1.5;color:#374151;position:relative;margin-top:20px;max-width:360px}
+.tooltip-box b{font-weight:700;color:#111}
+.tt-close{position:absolute;top:8px;right:10px;background:none;border:none;cursor:pointer;font-size:15px;color:#9ca3af}
+.tt-close:hover{color:#374151}
+.btn-row{display:flex;gap:14px;margin-top:56px}
+.btn{height:58px;border-radius:99px;border:none;font-family:'DM Sans',sans-serif;font-size:17px;font-weight:700;cursor:pointer;transition:transform .12s,background .12s}
+.btn:active{transform:scale(0.97)}
+.btn-back{flex:1;max-width:320px;background:#EAEAEA;color:#374151}
+.btn-back:hover{background:#ddd}
+.btn-next{flex:1;background:var(--yellow);color:#111;box-shadow:0 4px 16px rgba(245,197,24,.35)}
+.btn-next:hover{background:var(--yellow-dk)}
+
+/* ─── RESULTS ────────────────────────────────────── */
+#s-results{display:none}
+#s-results.active{display:block}
+.res-wrap{max-width:940px;margin:0 auto;padding:40px 24px 80px}
+
+/* tab nav */
+.tab-nav{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap}
+.tab-btn{padding:10px 20px;border-radius:99px;border:1.5px solid var(--light);background:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;color:var(--muted);transition:all .15s}
+.tab-btn.active{background:var(--text);color:#fff;border-color:var(--text)}
+
+/* section */
+.res-section{display:none}
+.res-section.active{display:block}
+
+/* section hero */
+.section-hero{margin-bottom:36px}
+.section-hero h2{font-size:clamp(22px,3vw,32px);font-weight:700;margin-bottom:8px}
+.section-hero p{font-size:15px;color:var(--muted);max-width:560px;line-height:1.6}
+
+/* families */
+.families-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:40px}
+@media(max-width:600px){.families-grid{grid-template-columns:repeat(2,1fr)}}
+.fam-card{border-radius:var(--r);padding:20px 16px 16px;position:relative;overflow:hidden}
+.fam-card.thinking{background:var(--blue-lt)}
+.fam-card.feeling{background:var(--yellow-lt)}
+.fam-card.doing{background:var(--pink-lt)}
+.fam-card.motivating{background:var(--teal-lt)}
+.fam-pct{font-size:28px;font-weight:700;margin-bottom:4px}
+.fam-unit{font-size:14px;font-weight:400}
+.fam-name{font-size:14px;font-weight:700;margin-top:40px}
+.fam-note{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
+
+/* radar */
+.radar-wrap{background:#fff;border:1px solid var(--light);border-radius:var(--r);padding:24px;margin-bottom:32px;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.radar-canvas-wrap{flex:1;min-width:300px;max-width:480px}
+.radar-info{flex:1;min-width:220px}
+.radar-info h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.radar-info p{font-size:14px;color:var(--muted);line-height:1.6}
+.radar-legend{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+.leg-row{display:flex;align-items:center;gap:8px;font-size:13px}
+.leg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* top5 cards */
+.strength-card{background:#fff;border:1px solid var(--light);border-radius:var(--r);margin-bottom:16px;overflow:hidden}
+.sc-header{display:flex;align-items:center;gap:14px;padding:20px 24px;cursor:pointer;user-select:none}
+.sc-rank{width:34px;height:34px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0}
+.sc-title-wrap{flex:1}
+.sc-name{font-size:17px;font-weight:700}
+.sc-domain{font-size:13px;color:var(--muted)}
+.sc-score{font-size:14px;font-weight:500;color:var(--muted);margin-right:8px}
+.sc-arrow{font-size:18px;color:var(--muted);transition:transform .25s}
+.sc-arrow.open{transform:rotate(180deg)}
+.sc-body{display:none;padding:0 24px 24px;border-top:1px solid var(--light)}
+.sc-body.open{display:block}
+.sc-body-inner{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-top:20px}
+@media(max-width:600px){.sc-body-inner{grid-template-columns:1fr}}
+.sc-block h4{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:8px}
+.sc-block p,.sc-block ul{font-size:14px;line-height:1.65;color:var(--text)}
+.sc-block ul{padding-left:16px}
+.sc-block li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--green-lt);color:#0F6E56;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;margin:3px 3px 0 0}
+
+/* all bars */
+.bar-section-title{font-size:17px;font-weight:700;margin:32px 0 16px}
+.bar-row{margin-bottom:10px}
+.bar-meta{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.bar-bg{height:8px;background:#f3f4f6;border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;transition:width 1s ease}
+
+/* share */
+.share-box{background:#fff;border:1px solid var(--light);border-radius:var(--r);padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px;flex-wrap:wrap}
+.share-box-text h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.share-box-text p{font-size:14px;color:var(--muted)}
+.share-btns{display:flex;gap:10px;flex-wrap:wrap}
+.sbtn{padding:10px 20px;border-radius:99px;border:1.5px solid var(--light);background:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background .12s}
+.sbtn.green{background:var(--green);border-color:var(--green);color:#fff}
+.sbtn.green:hover{background:#1aaa66}
+.sbtn:hover{background:#f3f4f6}
+
+/* restart */
+.restart-row{margin-top:32px;text-align:center}
+.restart-btn{padding:10px 28px;border-radius:99px;border:1.5px solid var(--light);background:#fff;font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer}
+.restart-btn:hover{background:#f3f4f6}
+
+/* ─── ACADEMIA ──────────────────────────────────── */
+.academy-hero{background:var(--yellow);border-radius:var(--r);padding:32px 36px;margin-bottom:28px;display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+.academy-hero-text h2{font-size:26px;font-weight:700;margin-bottom:8px}
+.academy-hero-text p{font-size:15px;max-width:520px;line-height:1.6;color:#3a3000}
+.academy-progress-pill{background:#fff8dc;border:1.5px solid #d4a800;border-radius:99px;padding:8px 20px;font-size:13px;font-weight:600;color:#7a5c00;white-space:nowrap;align-self:flex-start}
+.module-grid{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
+.module-card{background:#fff;border:1px solid var(--light);border-radius:var(--r);overflow:hidden}
+.module-header{display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;user-select:none}
+.module-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.module-meta{flex:1}
+.module-title{font-size:16px;font-weight:700}
+.module-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.module-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.badge-free{background:var(--green-lt);color:#0F6E56}
+.badge-core{background:#EDE9FE;color:#5B21B6}
+.badge-adv{background:#FEF3C7;color:#92400E}
+.module-arrow{font-size:16px;color:var(--muted);transition:transform .25s;margin-left:8px}
+.module-arrow.open{transform:rotate(180deg)}
+.module-body{display:none;border-top:1px solid var(--light)}
+.module-body.open{display:block}
+.lesson-list{list-style:none;padding:0}
+.lesson-item{display:flex;align-items:flex-start;gap:14px;padding:14px 22px;border-bottom:1px solid #f3f4f6;cursor:pointer;transition:background .12s}
+.lesson-item:last-child{border-bottom:none}
+.lesson-item:hover{background:#fafafa}
+.lesson-item.active-lesson{background:#fffdf0;border-left:3px solid var(--yellow)}
+.lesson-item.done .lesson-num{background:var(--green);color:#fff}
+.lesson-num{width:28px;height:28px;border-radius:50%;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px}
+.lesson-info{flex:1}
+.lesson-title{font-size:14px;font-weight:600;margin-bottom:3px}
+.lesson-desc{font-size:13px;color:var(--muted);line-height:1.45}
+.lesson-meta{font-size:12px;color:var(--muted);margin-top:4px;display:flex;gap:10px}
+.lesson-check{font-size:18px;color:var(--green);align-self:center}
+/* content pane */
+.lesson-pane{background:#fff;border:1px solid var(--light);border-radius:var(--r);padding:28px 32px;margin-bottom:24px;display:none}
+.lesson-pane.open{display:block}
+.lp-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:6px}
+.lp-title{font-size:22px;font-weight:700;margin-bottom:16px}
+.lp-body{font-size:15px;line-height:1.75;color:#374151}
+.lp-body h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--text)}
+.lp-body ul{padding-left:20px;margin:8px 0}
+.lp-body li{margin-bottom:6px}
+.lp-body blockquote{border-left:3px solid var(--yellow);margin:16px 0;padding:10px 16px;background:#fffdf0;border-radius:0 8px 8px 0;font-style:italic;color:#555}
+.reflect-box{background:#f0fdf7;border:1px solid #bbf7d0;border-radius:12px;padding:18px 20px;margin-top:20px}
+.reflect-box h4{font-size:14px;font-weight:700;color:#065f46;margin-bottom:10px}
+.reflect-box ol{padding-left:18px;font-size:14px;line-height:1.7;color:#047857}
+.exercise-box{background:#fefce8;border:1px solid #fde68a;border-radius:12px;padding:18px 20px;margin-top:16px}
+.exercise-box h4{font-size:14px;font-weight:700;color:#78350f;margin-bottom:10px}
+.exercise-box p,.exercise-box ol{font-size:14px;line-height:1.65;color:#92400e}
+.exercise-box ol{padding-left:18px}
+.lp-nav{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.lp-nav .btn{flex:none;height:44px;font-size:14px;padding:0 22px}
+.prog-ring-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.prog-ring-card{background:#fff;border:1px solid var(--light);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;flex:1;min-width:180px}
+.prog-ring{width:52px;height:52px;flex-shrink:0}
+.prog-ring svg{transform:rotate(-90deg)}
+.prog-ring-info h4{font-size:15px;font-weight:700}
+.prog-ring-info p{font-size:13px;color:var(--muted)}
+/* ─── PRINT / PDF ───────────────────────────────── */
+@media print {
+  .site-header,.tab-nav,.share-btns,.sbtn,.restart-row,.academy-hero,
+  .prog-wrap,.btn-row,.module-grid,.lesson-pane,#t-familia,#t-todas,
+  #t-academia,.prog-ring-wrap,#screen-intro,#s-test,
+  .tooltip-box,.lp-nav{display:none!important}
+  #print-header{display:block!important}
+  #s-results{display:block!important}
+  #t-perfil{display:block!important}
+  .res-section{display:none}
+  #t-perfil.active,#t-perfil{display:block!important}
+  .res-wrap{padding:0!important;max-width:100%!important}
+  .strength-card{break-inside:avoid;page-break-inside:avoid}
+  .sc-body{display:block!important}
+  .sc-body-inner{grid-template-columns:1fr!important}
+  body{background:#fff!important}
+  .tab-btn{display:none!important}
+  .share-box{border:none!important;padding:0 0 12px!important}
+  .share-box-text h3{font-size:18px!important}
+  .top5-grid{grid-template-columns:repeat(5,1fr)!important}
+  .tag{background:#e5e7eb!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top-card{border:1px solid #e5e7eb!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .fam-card{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .radar-wrap{break-inside:avoid;page-break-inside:avoid;display:flex!important;border:1px solid #e5e7eb!important}
+  .radar-canvas-wrap{min-width:260px!important;max-width:320px!important}
+  #radarChart{-webkit-print-color-adjust:exact;print-color-adjust:exact;max-width:320px!important;max-height:320px!important}
+  #radar-snap{display:block!important;width:100%!important;max-width:320px!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  canvas{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">HIGH <span class="five">5</span> TEST</div>
+</header>
+
+<!-- ══ INTRO ══════════════════════════════════════ -->
+<div id="s-intro" class="screen active">
+  <h1>Test de Fortalezas HIGH5</h1>
+  <p>Descubre tus 5 principales fortalezas a través de 120 afirmaciones. Responde con sinceridad — no hay respuestas correctas ni incorrectas.</p>
+  <div class="intro-stats">
+    <div class="istat"><div class="istat-n">120</div><div class="istat-l">Preguntas</div></div>
+    <div class="istat"><div class="istat-n">20</div><div class="istat-l">Fortalezas</div></div>
+    <div class="istat"><div class="istat-n">~10'</div><div class="istat-l">Duración</div></div>
+  </div>
+  <div style="width:100%;max-width:360px;margin-bottom:24px;text-align:left">
+    <label for="input-name" style="display:block;font-size:14px;font-weight:600;margin-bottom:8px;color:var(--text)">Tu nombre completo</label>
+    <input id="input-name" type="text" placeholder="Ej. Delia López"
+      style="width:100%;height:50px;border-radius:12px;border:1.5px solid var(--light);padding:0 16px;font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:border-color .15s"
+      onfocus="this.style.borderColor='#F5C518'" onblur="this.style.borderColor='var(--light)'"
+      onkeydown="if(event.key==='Enter')startTest()">
+    <div id="name-error" style="font-size:13px;color:#ef4444;margin-top:6px;display:none">Por favor ingresa tu nombre para continuar.</div>
+  </div>
+  <button class="btn-start" onclick="startTest()">Comenzar test</button>
+</div>
+
+<!-- ══ TEST ═══════════════════════════════════════ -->
+<div id="s-test" class="screen">
+  <div class="prog-wrap">
+    <div class="prog-meta"><span id="prog-pct">1%</span><span id="prog-count">1/120</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:1%"></div></div>
+  </div>
+  <div class="test-main">
+    <div class="q-text" id="q-text">Cargando...</div>
+    <div class="slider-labels">
+      <span>Totalmente en desacuerdo</span>
+      <span>Ni de acuerdo ni en desacuerdo</span>
+      <span>Totalmente de acuerdo</span>
+    </div>
+    <input type="range" id="slider" min="0" max="100" step="1" value="50" oninput="onSlide(this.value)">
+    <div class="tooltip-box" id="tt">
+      Mueve el deslizador a la <b>izquierda para el desacuerdo</b> y a la <b>derecha para el acuerdo</b>. Cuanto más lejos lo muevas, <b>más fuerte</b> es tu opinión.
+      <button class="tt-close" onclick="closeTT()">✕</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-back" id="btn-back" onclick="prevQ()" style="visibility:hidden">Atrás</button>
+      <button class="btn btn-next" id="btn-next" onclick="nextQ()">Siguiente</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RESULTS ════════════════════════════════════ -->
+<div id="s-results" class="screen">
+  <div class="res-wrap">
+    <!-- print-only header -->
+    <div id="print-header" style="display:none">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+        <div style="font-size:17px;font-weight:700;letter-spacing:1px;display:flex;align-items:center;gap:4px">
+          HIGH <span style="background:#F5C518;border:2px solid #111;border-radius:4px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">5</span> TEST
+        </div>
+        <span style="color:#9ca3af;font-size:13px">·</span>
+        <span style="font-size:13px;color:#6b7280">Reporte de Fortalezas</span>
+      </div>
+      <div style="border-bottom:2px solid #F5C518;margin-bottom:20px;padding-bottom:14px">
+        <div id="ph-name" style="font-size:22px;font-weight:700"></div>
+        <div id="ph-date" style="font-size:13px;color:#6b7280;margin-top:3px"></div>
+      </div>
+    </div>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="showTab('t-perfil')">Reporte personal</button>
+      <button class="tab-btn" onclick="showTab('t-familia')">Familias de fortalezas</button>
+      <button class="tab-btn" onclick="showTab('t-todas')">Todas las fortalezas</button>
+      <button class="tab-btn" onclick="showTab('t-academia')">🎓 Academia</button>
+    </div>
+
+    <!-- TAB: PERFIL -->
+    <div id="t-perfil" class="res-section active">
+      <div class="section-hero">
+        <h2>Tus fortalezas principales</h2>
+        <p>Estas fortalezas representan tu mayor potencial. Aplicarlas a diario te llevará a la excelencia profesional y satisfacción personal.</p>
+      </div>
+
+      <div class="share-box">
+        <div class="share-box-text">
+          <h3 id="report-name-title">Reporte de fortalezas</h3>
+          <p id="report-date-sub" style="color:var(--muted);font-size:14px"></p>
+        </div>
+        <div class="share-btns">
+          <button class="sbtn green" onclick="copyResults()">Copiar resultados</button>
+          <button class="sbtn" onclick="downloadPDF()">⬇ Descargar reporte en PDF</button>
+        </div>
+      </div>
+
+      <!-- radar -->
+      <div class="radar-wrap">
+        <div class="radar-canvas-wrap"><canvas id="radarChart"></canvas></div>
+        <div class="radar-info">
+          <h3>Tu perfil de fortalezas</h3>
+          <p>El gráfico muestra cómo se distribuyen tus fortalezas. El tamaño de cada área revela dónde naturalmente sobresales.</p>
+          <div class="radar-legend" id="radar-legend"></div>
+        </div>
+      </div>
+
+      <!-- top 5 expandable -->
+      <h3 style="font-size:19px;font-weight:700;margin-bottom:20px">Enfócate en tus 5 fortalezas principales</h3>
+      <div id="top5-cards"></div>
+
+      <div class="restart-row">
+        <button class="restart-btn" onclick="restartTest()">Reiniciar test</button>
+      </div>
+    </div>
+
+    <!-- TAB: FAMILIAS -->
+    <div id="t-familia" class="res-section">
+      <div class="section-hero">
+        <h2>Patrones entre tus fortalezas</h2>
+        <p>Observa cómo tus fortalezas se agrupan en 4 familias. Esto revela cómo naturalmente estableces objetivos y los logras.</p>
+      </div>
+      <div class="families-grid" id="fam-grid"></div>
+      <div class="bar-section-title">Distribución por familia</div>
+      <div id="fam-bars"></div>
+      <div style="margin-top:28px;background:#fff;border:1px solid var(--light);border-radius:var(--r);padding:20px 24px">
+        <h4 style="font-size:15px;font-weight:700;margin-bottom:12px">¿Qué significa cada familia?</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div><span style="font-weight:700;color:#4A7FA5">🔵 Pensando</span><p style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5">Fortalezas relacionadas con el análisis, la reflexión y la planificación estratégica.</p></div>
+          <div><span style="font-weight:700;color:#8B6914">🟡 Sintiendo</span><p style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5">Fortalezas basadas en la empatía, los valores y las conexiones emocionales.</p></div>
+          <div><span style="font-weight:700;color:#A0404A">🔴 Haciendo</span><p style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5">Fortalezas orientadas a la ejecución, la entrega de resultados y la acción.</p></div>
+          <div><span style="font-weight:700;color:#2E7A68">🟢 Motivando</span><p style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5">Fortalezas relacionadas con inspirar, liderar y energizar a otros.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: TODAS -->
+    <div id="t-todas" class="res-section">
+      <div class="section-hero">
+        <h2>Todas tus fortalezas</h2>
+        <p>Secuencia completa de tus 20 fortalezas ordenadas de mayor a menor.</p>
+      </div>
+      <div id="all-bars-full"></div>
+    </div>
+
+    <!-- TAB: ACADEMIA -->
+    <div id="t-academia" class="res-section">
+      <div class="academy-hero">
+        <div class="academy-hero-text">
+          <h2>Academia de Fortalezas</h2>
+          <p>Aprende a interpretar y aplicar tus resultados con lecciones breves, preguntas de reflexión y ejercicios prácticos. Sigue la ruta desde los fundamentos hasta aplicaciones avanzadas.</p>
+        </div>
+        <div class="academy-progress-pill" id="acad-pill">0 / 12 lecciones completadas</div>
+      </div>
+
+      <!-- progress cards -->
+      <div class="prog-ring-wrap" id="prog-rings">
+        <div class="prog-ring-card">
+          <div class="prog-ring"><svg width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="20" fill="none" stroke="#f3f4f6" stroke-width="5"/><circle id="ring-1" cx="26" cy="26" r="20" fill="none" stroke="#F5C518" stroke-width="5" stroke-dasharray="125.7" stroke-dashoffset="125.7" stroke-linecap="round" style="transition:stroke-dashoffset .8s ease"/></svg></div>
+          <div class="prog-ring-info"><h4>Módulo 1</h4><p id="ring1-lbl">0/3 lecciones</p></div>
+        </div>
+        <div class="prog-ring-card">
+          <div class="prog-ring"><svg width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="20" fill="none" stroke="#f3f4f6" stroke-width="5"/><circle id="ring-2" cx="26" cy="26" r="20" fill="none" stroke="#22c77a" stroke-width="5" stroke-dasharray="125.7" stroke-dashoffset="125.7" stroke-linecap="round" style="transition:stroke-dashoffset .8s ease"/></svg></div>
+          <div class="prog-ring-info"><h4>Módulo 2</h4><p id="ring2-lbl">0/3 lecciones</p></div>
+        </div>
+        <div class="prog-ring-card">
+          <div class="prog-ring"><svg width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="20" fill="none" stroke="#f3f4f6" stroke-width="5"/><circle id="ring-3" cx="26" cy="26" r="20" fill="none" stroke="#8b5cf6" stroke-width="5" stroke-dasharray="125.7" stroke-dashoffset="125.7" stroke-linecap="round" style="transition:stroke-dashoffset .8s ease"/></svg></div>
+          <div class="prog-ring-info"><h4>Módulo 3</h4><p id="ring3-lbl">0/3 lecciones</p></div>
+        </div>
+        <div class="prog-ring-card">
+          <div class="prog-ring"><svg width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="20" fill="none" stroke="#f3f4f6" stroke-width="5"/><circle id="ring-4" cx="26" cy="26" r="20" fill="none" stroke="#f97316" stroke-width="5" stroke-dasharray="125.7" stroke-dashoffset="125.7" stroke-linecap="round" style="transition:stroke-dashoffset .8s ease"/></svg></div>
+          <div class="prog-ring-info"><h4>Módulo 4</h4><p id="ring4-lbl">0/3 lecciones</p></div>
+        </div>
+      </div>
+
+      <!-- active lesson pane -->
+      <div class="lesson-pane" id="lesson-pane"></div>
+
+      <!-- modules -->
+      <div class="module-grid" id="module-grid"></div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────
+const FAM = {
+  analyst:'thinking', believer:'feeling', brainstormer:'thinking',
+  catalyst:'motivating', chameleon:'doing', coach:'motivating',
+  commander:'motivating', deliverer:'doing', empathizer:'feeling',
+  focus_expert:'doing', optimist:'feeling', peace_keeper:'feeling',
+  philomath:'thinking', problem_solver:'doing', self_believer:'motivating',
+  storyteller:'motivating', strategist:'thinking', thinker:'thinking',
+  time_keeper:'doing', winner:'doing'
+};
+const FAM_NAMES={thinking:'Pensando',feeling:'Sintiendo',doing:'Haciendo',motivating:'Motivando'};
+const FAM_COLORS={thinking:'#4A7FA5',feeling:'#D4A800',doing:'#C0505A',motivating:'#2E8B75'};
+const FAM_BG={thinking:'var(--blue-lt)',feeling:'var(--yellow-lt)',doing:'var(--pink-lt)',motivating:'var(--teal-lt)'};
+const FAM_CLASS={thinking:'thinking',feeling:'feeling',doing:'doing',motivating:'motivating'};
+
+const QUALITIES={
+  analyst:{es:"Analista",domain:"Pensando",
+    brief:"Te energizas buscando claridad en datos complejos. Prefireres hechos y lógica sobre intuición.",
+    full:"Tienes una mente analítica excepcional. Mientras otros se pierden en la complejidad, tú encuentras patrones y estructura. Tu habilidad para procesar información te convierte en un recurso invaluable cuando hay decisiones importantes que tomar.",
+    use:["Lidera análisis de datos en proyectos de equipo","Crea sistemas de evaluación y seguimiento","Ofrece análisis fundamentado antes de decisiones clave"],
+    watchouts:["Evita paralizar decisiones por exceso de análisis","No subestimes el valor de la intuición de otros","Comunica tus hallazgos de forma accesible"],
+    partners:["Catalizador","Optimista"],
+    career:["Investigación","Consultoría","Ciencia de datos","Auditoría","Planificación estratégica"]},
+  believer:{es:"Creyente",domain:"Sintiendo",
+    brief:"Actúa guiado por valores fundamentales que no compromete.",
+    full:"Tus acciones están guiadas por un conjunto de valores profundos que no negociarás a ningún precio. Esta convicción te da una integridad inquebrantable y una brújula moral clara. Las personas confían en ti porque saben que siempre harás lo correcto.",
+    use:["Sé el guardián ético de tu equipo","Construye culturas organizacionales basadas en valores","Lidera con el ejemplo en momentos difíciles"],
+    watchouts:["Evita ser inflexible con personas que tienen valores distintos","No juzgues a otros por sus prioridades diferentes","Aprende a negociar sin comprometer lo esencial"],
+    partners:["Coach","Pacificador"],
+    career:["ONGs","Educación","Ética empresarial","Recursos humanos","Liderazgo"]},
+  brainstormer:{es:"Generador de ideas",domain:"Pensando",
+    brief:"Le entusiasma crear ideas sin límites. Conecta lo aparentemente inconexo.",
+    full:"Tu mente es una fuente inagotable de ideas. Donde otros ven obstáculos, tú ves posibilidades. Tu capacidad de conectar conceptos aparentemente no relacionados produce innovaciones que sorprenden a todos. Eres el motor creativo de cualquier equipo.",
+    use:["Facilita sesiones de brainstorming y design thinking","Propón soluciones innovadoras a problemas antiguos","Explora tendencias y oportunidades emergentes"],
+    watchouts:["Asegúrate de que alguien implemente tus ideas","No abandones proyectos en la fase de idea","Filtra tus ideas para enfocarte en las más viables"],
+    partners:["Cumplidor","Estratega"],
+    career:["Marketing creativo","Innovación","Emprendimiento","Diseño","Publicidad"]},
+  catalyst:{es:"Catalizador",domain:"Motivando",
+    brief:"Ama poner cosas en marcha y crear impulso en ambientes estancados.",
+    full:"Tienes el don de convertir la inercia en movimiento. Cuando un proyecto está estancado, tu energía lo reactiva. Sabes cómo crear el primer impulso que necesita un equipo para arrancar. Tu presencia transforma la teoría en acción.",
+    use:["Lidera el lanzamiento de nuevos proyectos e iniciativas","Activa equipos que han perdido motivación","Sé el primer en adoptar y promover cambios"],
+    watchouts:["Asegúrate de terminar lo que empiezas","No dejes a otros sin dirección al perder interés","Celebra también la fase de ejecución"],
+    partners:["Cumplidor","Guardián del tiempo"],
+    career:["Emprendimiento","Gestión de proyectos","Ventas","Consultoría de cambio","Startups"]},
+  chameleon:{es:"Camaleón",domain:"Haciendo",
+    brief:"Disfruta trabajar de manera espontánea y se energiza con entornos cambiantes.",
+    full:"La adaptabilidad es tu superpoder. En un mundo en constante cambio, tu capacidad de ajustarte rápidamente te convierte en un activo invaluable. No solo toleras la incertidumbre — te energizas con ella. Prosperás donde otros se paralizan.",
+    use:["Lidera en entornos de alta incertidumbre","Representa a tu organización en situaciones imprevistas","Facilita transiciones y cambios organizacionales"],
+    watchouts:["Construye estructuras mínimas para no perder el hilo","Comunica tus cambios de dirección al equipo","No descuides los compromisos a largo plazo"],
+    partners:["Guardián del tiempo","Experto en enfoque"],
+    career:["Consultoría","Periodismo","Gestión de crisis","Startup","Roles multifacéticos"]},
+  coach:{es:"Coach",domain:"Motivando",
+    brief:"Ama descubrir el potencial en las personas y apoyar su crecimiento personal.",
+    full:"Tienes un radar especial para detectar el potencial oculto en las personas. Tu mayor satisfacción es ver a otros crecer gracias a tu apoyo. No solo enseñas habilidades — transformas mentalidades. Eres el tipo de persona que deja una marca positiva en la vida de otros.",
+    use:["Mentoriza a compañeros y nuevos integrantes","Diseña programas de desarrollo profesional","Lidera conversaciones de feedback constructivo"],
+    watchouts:["Respeta cuando alguien no quiere ser guiado","No te agotes intentando salvar a todos","Aprende cuándo dar un paso atrás"],
+    partners:["Creyente","Empático"],
+    career:["Docencia","Coaching","RRHH","Liderazgo","Desarrollo organizacional"]},
+  commander:{es:"Líder",domain:"Motivando",
+    brief:"Ama estar a cargo y no evita decir la verdad aunque sea difícil.",
+    full:"Naturalmente atraes la responsabilidad de liderar. Tu claridad de pensamiento y tu disposición a tomar decisiones difíciles son rasgos que inspiran confianza. No temes el conflicto porque sabes que es a veces necesario para alcanzar la verdad.",
+    use:["Toma decisiones en situaciones de presión o ambigüedad","Representa al equipo ante la alta dirección","Facilita conversaciones difíciles que otros evitan"],
+    watchouts:["Escucha activamente antes de decidir","Modera tu directividad para no intimidar","Reconoce los aportes de tu equipo"],
+    partners:["Pacificador","Empático"],
+    career:["Dirección ejecutiva","Política","Emprendimiento","Derecho","Liderazgo militar/civil"]},
+  deliverer:{es:"Cumplidor",domain:"Haciendo",
+    brief:"Sigue hasta el final sus compromisos. Construye confianza cumpliendo lo prometido.",
+    full:"Tu palabra tiene peso. Cuando dices que harás algo, todos saben que sucederá. Esta confiabilidad inquebrantable hace que otros te busquen para los proyectos más importantes. No solo completas tareas — las completas con excelencia y a tiempo.",
+    use:["Asume la responsabilidad de proyectos críticos","Establece estándares de calidad y seguimiento","Sé el punto de confianza cuando algo debe salir bien"],
+    watchouts:["No asumas más compromisos de los que puedes cumplir","Aprende a delegar sin perder la calidad","Perdona los errores ajenos con la misma facilidad que los propios"],
+    partners:["Catalizador","Generador de ideas"],
+    career:["Gestión de proyectos","Operaciones","Logística","Ingeniería","Administración"]},
+  empathizer:{es:"Empático",domain:"Sintiendo",
+    brief:"Excepcional entendiendo cómo se sienten las personas. Usa esa sensibilidad para hacer el bien.",
+    full:"Posees la capacidad extraordinaria de sentir lo que otros sienten. No solo entiendes intelectualmente las emociones de los demás — las experimentas. Esto te convierte en un conector humano excepcional y en alguien que puede crear entornos de verdadera seguridad psicológica.",
+    use:["Crea entornos donde las personas se sientan escuchadas","Media en conflictos interpersonales","Diseña experiencias centradas en las personas"],
+    watchouts:["Establece límites para no absorber el dolor de otros","No sacrifiques tu bienestar por el de los demás","Aprende a separar los sentimientos propios de los ajenos"],
+    partners:["Líder","Analista"],
+    career:["Psicología","Trabajo social","RRHH","UX Design","Salud","Docencia"]},
+  focus_expert:{es:"Experto en enfoque",domain:"Haciendo",
+    brief:"Lleva proyectos a la meta sin cambiar de dirección. Detesta las distracciones.",
+    full:"Mientras el mundo se llena de distracciones, tú mantienes el ojo en la meta. Tu capacidad de filtrar el ruido y concentrarte en lo que importa es un superpoder en la era de la sobreinformación. Llevas proyectos a la línea de meta cuando otros se han dispersado.",
+    use:["Define y protege las prioridades del equipo","Lidera proyectos que requieren ejecución sin desviaciones","Ayuda al equipo a decir no a las distracciones"],
+    watchouts:["Mantén flexibilidad para adaptarte a cambios legítimos","No ignores señales de que la dirección debe corregirse","Valora la creatividad de los que piensan en tangentes"],
+    partners:["Generador de ideas","Catalizador"],
+    career:["Gestión de proyectos","Investigación","Cirugía","Programación","Finanzas"]},
+  optimist:{es:"Optimista",domain:"Sintiendo",
+    brief:"Disfruta resaltar lo bueno en las personas. Es agradecido por lo que tiene.",
+    full:"Tu visión positiva del mundo es contagiosa. En tiempos difíciles, eres el ancla emocional del equipo. No niegas los problemas — los ves en contexto, como parte de un camino hacia algo mejor. Tu gratitud y entusiasmo son un regalo para todos los que te rodean.",
+    use:["Mantén la moral del equipo en momentos difíciles","Celebra los logros para reforzar la cultura positiva","Reencuadra los fracasos como oportunidades de aprendizaje"],
+    watchouts:["No ignores señales de alerta por exceso de positividad","Valida las preocupaciones legítimas del equipo","Equilibra el optimismo con el realismo"],
+    partners:["Analista","Solucionador"],
+    career:["Ventas","Marketing","Docencia","Coaching","Emprendimiento"]},
+  peace_keeper:{es:"Pacificador",domain:"Sintiendo",
+    brief:"Maestro del equilibrio. Construye puentes entre personas con opiniones divergentes.",
+    full:"Posees el don de encontrar el punto de equilibrio en cualquier conflicto. No solo evitas peleas — creas las condiciones para que las personas con visiones opuestas encuentren un terreno común y construyan algo mejor juntas. Eres el pegamento social de los equipos.",
+    use:["Media en conflictos de equipo antes de que escalen","Facilita acuerdos entre partes con intereses distintos","Crea espacios de diálogo seguro y respetuoso"],
+    watchouts:["No evites todos los conflictos — algunos son necesarios","Expresa tu propia opinión más frecuentemente","No sacrifiques la verdad por la armonía"],
+    partners:["Líder","Catalizador"],
+    career:["Mediación","RRHH","Diplomacia","Gestión de equipos","Consultoría organizacional"]},
+  philomath:{es:"Amante del aprendizaje",domain:"Pensando",
+    brief:"Ama aprender. Explora muchos intereses y adquiere todo el conocimiento posible.",
+    full:"El aprendizaje no es algo que haces — es lo que eres. Tu curiosidad insaciable te lleva a explorar territorios nuevos constantemente. Esta amplitud de conocimiento te permite conectar ideas de campos distintos y generar perspectivas únicas que otros no pueden.",
+    use:["Mantén al equipo actualizado sobre tendencias relevantes","Aprende nuevas herramientas y comparte el conocimiento","Explora disciplinas adyacentes para innovar en tu campo"],
+    watchouts:["Completa el aprendizaje antes de empezar el siguiente","No acumules conocimiento sin aplicarlo","Profundiza en algunas áreas, no solo amplíes"],
+    partners:["Cumplidor","Experto en enfoque"],
+    career:["Investigación","Academia","Consultoría","Periodismo","Tecnología"]},
+  problem_solver:{es:"Solucionador",domain:"Haciendo",
+    brief:"Ama descubrir fallas, diagnosticar problemas y encontrar soluciones.",
+    full:"Los problemas no te paralizan — te activan. Tienes una habilidad innata para diseccionar situaciones complejas, identificar la causa raíz y encontrar soluciones donde otros solo ven obstáculos. Tu mente funciona como un motor de diagnóstico permanente.",
+    use:["Lidera análisis post-mortem y mejora continua","Actúa como consultor interno para problemas complejos","Diseña sistemas de prevención de errores"],
+    watchouts:["No crees problemas donde no los hay","Sabe cuándo 'suficientemente bueno' es aceptable","Comparte el proceso de solución para empoderar al equipo"],
+    partners:["Optimista","Catalizador"],
+    career:["Ingeniería","Consultoría","Medicina","Tecnología","Operaciones"]},
+  self_believer:{es:"Creyente en sí mismo",domain:"Motivando",
+    brief:"Independiente y autosuficiente. Inspira a otros con su confianza y seguridad.",
+    full:"Tu confianza en ti mismo es una fuerza que atrae a otros. No es arrogancia — es una fe profunda y fundada en tus propias capacidades. Esta seguridad te permite asumir riesgos calculados y perseverar cuando otros se rinden. Inspiras a los demás a creer en sí mismos también.",
+    use:["Asume proyectos ambiciosos que otros consideran imposibles","Comparte tu experiencia de superar el miedo y la duda","Inspira a tu equipo con visión y determinación"],
+    watchouts:["Acepta feedback aunque cuestione tus ideas","Reconoce tus limitaciones y pide ayuda","Valora la contribución del equipo"],
+    partners:["Empático","Coach"],
+    career:["Emprendimiento","Ventas","Liderazgo ejecutivo","Deportes","Artes"]},
+  storyteller:{es:"Narrador",domain:"Motivando",
+    brief:"Maestro de la comunicación. Le gusta hablar en público y conectar con audiencias.",
+    full:"Las palabras son tu herramienta más poderosa. No solo informas — transformas. Tu capacidad de construir narrativas que resuenan emocionalmente y se quedan en la memoria de otros es un talento extraordinario. Donde hay información aburrida, tú encuentras la historia que la hace memorable.",
+    use:["Presenta ideas complejas de forma memorable y persuasiva","Escribe contenido que conecte con la audiencia","Lidera comunicaciones importantes del equipo u organización"],
+    watchouts:["Asegúrate de que el fondo sea tan bueno como la forma","No simplifiques en exceso por el bien de la narrativa","Escucha tanto como hablas"],
+    partners:["Analista","Estratega"],
+    career:["Marketing","Comunicación","Docencia","Periodismo","Ventas","Liderazgo"]},
+  strategist:{es:"Estratega",domain:"Pensando",
+    brief:"Ve el panorama completo y encuentra el mejor camino entre la complejidad.",
+    full:"Tu mente opera en múltiples niveles simultáneamente. Mientras otros ven el árbol, tú ves el bosque y el mapa del territorio. Esta visión sistémica te permite anticipar consecuencias, identificar el camino óptimo y diseñar planes que otros no podrían ver.",
+    use:["Diseña la visión y hoja de ruta a largo plazo","Evalúa el impacto de decisiones actuales en el futuro","Identifica riesgos y oportunidades antes que el resto"],
+    watchouts:["Comunica tu visión de forma que otros puedan seguirla","No subestimes los detalles de ejecución","Acepta que no siempre tendrás el panorama completo"],
+    partners:["Catalizador","Cumplidor"],
+    career:["Consultoría estratégica","Dirección","Emprendimiento","Política","Inversiones"]},
+  thinker:{es:"Pensador",domain:"Pensando",
+    brief:"Disfruta la actividad mental profunda y el tiempo de reflexión individual.",
+    full:"Vives en un mundo de ideas. Tu mente es tu laboratorio más productivo. Esta capacidad de reflexión profunda te permite llegar a insights que solo son posibles cuando se toma el tiempo de verdad pensar. En un mundo que premia la velocidad, tú produces profundidad.",
+    use:["Profundiza en problemas que requieren análisis no superficial","Aporta perspectivas que surgen de la reflexión sostenida","Crea espacios para pensar antes de actuar en proyectos importantes"],
+    watchouts:["Traduce tus pensamientos en acciones concretas","Comparte tu proceso mental con el equipo","No te aísles en exceso del grupo"],
+    partners:["Catalizador","Narrador"],
+    career:["Investigación","Filosofía","Ciencias","Escritura","Arquitectura de sistemas"]},
+  time_keeper:{es:"Guardián del tiempo",domain:"Haciendo",
+    brief:"Nada le emociona más que cumplir un plazo. Disfruta crear procesos y estructuras.",
+    full:"El tiempo es tu recurso más valorado y lo administras con maestría. Tu capacidad de crear sistemas, cronogramas y procesos que funcionan convierte el caos en orden. Las personas que trabajan contigo saben que los proyectos llegarán a tiempo y bien organizados.",
+    use:["Diseña sistemas de gestión de proyectos y seguimiento","Establece plazos realistas y mecanismos de rendición de cuentas","Optimiza procesos que son ineficientes"],
+    watchouts:["Mantén flexibilidad cuando las circunstancias cambian","No sacrifiques la calidad por cumplir el plazo","Adapta tus sistemas a las necesidades del equipo"],
+    partners:["Generador de ideas","Catalizador"],
+    career:["Gestión de proyectos","Operaciones","Administración","Logística","Producción"]},
+  winner:{es:"Ganador",domain:"Haciendo",
+    brief:"Convierte cualquier tarea en un reto. El espíritu competitivo es su motor.",
+    full:"Para ti, la vida es un juego que vale la pena ganar. Esta mentalidad competitiva te impulsa a dar siempre el máximo esfuerzo, incluso en tareas que otros considerarían triviales. Tu drive por la excelencia eleva el estándar de todos a tu alrededor.",
+    use:["Establece metas ambiciosas y celebra cuando se alcanzan","Introduce dinámicas de sana competencia en el equipo","Lidera en situaciones donde los resultados medibles importan"],
+    watchouts:["Recuerda que la colaboración también suma","No conviertas todo en una competencia personal","Aprende a ganar con humildad y perder con gracia"],
+    partners:["Pacificador","Coach"],
+    career:["Ventas","Deportes","Emprendimiento","Trading","Derecho"]}
+};
+
+const KEYS=Object.keys(QUALITIES);
+const COLORS=['#F5C518','#22c77a','#3DD0FF','#f97316','#8b5cf6','#ec4899','#14b8a6','#ef4444','#6366f1','#84cc16','#f59e0b','#06b6d4','#a855f7','#10b981','#f43f5e','#0ea5e9','#d946ef','#fb923c','#4ade80','#60a5fa'];
+
+const QUESTIONS=[
+  {n:1,q:"Creo que sin importar lo que me pase, siempre voy a recuperarme",key:"self_believer"},
+  {n:2,q:"Me energiza ayudar a alguien a experimentar el éxito",key:"coach"},
+  {n:3,q:"Me emociona actuar de manera espontánea",key:"chameleon"},
+  {n:4,q:"Creo en el aprendizaje a lo largo de toda la vida",key:"philomath"},
+  {n:5,q:"Me encanta tomar el control de situaciones que parecen fuera de control",key:"commander"},
+  {n:6,q:"Me energiza cada vez que tacho un elemento de mi lista de tareas",key:"deliverer"},
+  {n:7,q:"Me encanta asumir los riesgos necesarios",key:"self_believer"},
+  {n:8,q:"Me emociona lograr que las personas sacrifiquen sus egos por el bien del grupo",key:"peace_keeper"},
+  {n:9,q:"Creo que el tiempo es demasiado valioso para desperdiciarlo siendo desorganizado",key:"time_keeper"},
+  {n:10,q:"Me da energía cuando puedo actuar de manera altruista",key:"believer"},
+  {n:11,q:"Disfruto mi tiempo a solas cuando puedo reflexionar sin interrupciones",key:"thinker"},
+  {n:12,q:"La libertad de expresar todas mis emociones, de reír a llorar, es importante para mí",key:"empathizer"},
+  {n:13,q:"Naturalmente veo patrones donde otros ven complejidad",key:"strategist"},
+  {n:14,q:"Creo que todo el mundo necesita un coach en su vida",key:"coach"},
+  {n:15,q:"Naturalmente asumo responsabilidad incluso de las cosas más pequeñas que me comprometo a hacer",key:"deliverer"},
+  {n:16,q:"Me encanta restaurar las cosas y devolverles la vida",key:"problem_solver"},
+  {n:17,q:"Me energiza hablar frente a una audiencia",key:"storyteller"},
+  {n:18,q:"Me emociona cada vez que puedo competir con otros",key:"winner"},
+  {n:19,q:"Es importante para mí recopilar la mayor cantidad de datos posible para tomar una decisión informada",key:"analyst"},
+  {n:20,q:"Es natural para mí buscar puntos en común entre las personas",key:"peace_keeper"},
+  {n:21,q:"Me emociona cada vez que puedo convertir una nueva idea en acción",key:"catalyst"},
+  {n:22,q:"Creo que es importante decirle la verdad a los demás, aunque sea amarga",key:"commander"},
+  {n:23,q:"Me encanta conectar puntos que aparentemente no tienen nada en común",key:"brainstormer"},
+  {n:24,q:"Disfruto desafiar a las personas a que demuestren sus puntos de vista",key:"analyst"},
+  {n:25,q:"Valoro la flexibilidad hoy más que los compromisos a largo plazo",key:"chameleon"},
+  {n:26,q:"Me emociona celebrar incluso los logros más pequeños",key:"optimist"},
+  {n:27,q:"Es natural para mí perderme en mis pensamientos",key:"thinker"},
+  {n:28,q:"Creo que si no puedes hacerlo bien, mejor no lo hagas",key:"deliverer"},
+  {n:29,q:"Disfruto ponerme en los zapatos de otras personas para entender lo que están viviendo",key:"empathizer"},
+  {n:30,q:"Es natural para mí descubrir qué está mal y encontrar soluciones",key:"problem_solver"},
+  {n:31,q:"Creo que hay más cosas que unen a las personas que las que las dividen",key:"peace_keeper"},
+  {n:32,q:"Creo que siempre hay más de una forma de alcanzar el mismo objetivo",key:"strategist"},
+  {n:33,q:"Disfruto establecer metas y definir prioridades para alcanzarlas",key:"focus_expert"},
+  {n:34,q:"Creo que la medalla de oro es la única medalla a la que aspirar",key:"winner"},
+  {n:35,q:"Es importante para mí no tener límites para la expresión creativa",key:"brainstormer"},
+  {n:36,q:"Creo que no hay condiciones bajo las cuales se puedan sacrificar los valores personales",key:"believer"},
+  {n:37,q:"Me encanta convertir el desorden y el caos en orden y estructura",key:"time_keeper"},
+  {n:38,q:"Creo que la mejor forma de aprender es haciendo",key:"catalyst"},
+  {n:39,q:"Creo que ningún problema se resuelve por sí solo",key:"problem_solver"},
+  {n:40,q:"Disfruto pensar en escenarios hipotéticos",key:"strategist"},
+  {n:41,q:"Cumplir lo que prometí me da una gran satisfacción",key:"deliverer"},
+  {n:42,q:"Creo que hacer varias cosas a la vez es ineficaz para lograr resultados significativos",key:"focus_expert"},
+  {n:43,q:"Creo que el trabajo no solo puede sino que también debe ser divertido",key:"optimist"},
+  {n:44,q:"Es natural para mí sentirme genuinamente interesado en el crecimiento de otras personas",key:"coach"},
+  {n:45,q:"Soy bueno/a manteniéndome objetivo y lógico cuando trato problemas emocionales",key:"analyst"},
+  {n:46,q:"La actividad mental me da energía",key:"thinker"},
+  {n:47,q:"Me emociona cada vez que puedo seguir mi curiosidad natural",key:"philomath"},
+  {n:48,q:"Me emociona cuando logro construir un puente entre personas con opiniones divergentes",key:"peace_keeper"},
+  {n:49,q:"Es natural para mí confiar en mí mismo, en mis fortalezas e instinto en cualquier situación",key:"self_believer"},
+  {n:50,q:"Es natural para mí encontrar lo positivo en cada situación",key:"optimist"},
+  {n:51,q:"Me emociona convencer a otros solo por el placer de ganar el argumento",key:"winner"},
+  {n:52,q:"Creo que la vida sucede un día a la vez, no es necesario planificarla",key:"chameleon"},
+  {n:53,q:"Es natural para mí percibir los sentimientos de las personas que me rodean",key:"empathizer"},
+  {n:54,q:"Me emociona analizar y trabajar con números",key:"analyst"},
+  {n:55,q:"Es natural para mí generar un millón de nuevas ideas al día",key:"brainstormer"},
+  {n:56,q:"Es natural para mí adaptarme rápidamente a las circunstancias cambiantes",key:"chameleon"},
+  {n:57,q:"Naturalmente encuentro un sentido de propósito mayor en todo lo que hago",key:"believer"},
+  {n:58,q:"Me encanta hacer las cosas de una en una",key:"focus_expert"},
+  {n:59,q:"Me emociona encontrar una solución a un problema que otros no pueden resolver",key:"problem_solver"},
+  {n:60,q:"Es natural para mí expresar mi opinión, incluso si es contraria a la de los demás",key:"commander"},
+  {n:61,q:"Me energiza estimular a otras personas a ir un paso más allá",key:"coach"},
+  {n:62,q:"Disfruto seguir un plan paso a paso específico para hacer las cosas a tiempo",key:"time_keeper"},
+  {n:63,q:"Creo que cómo presentas algo es más importante que qué presentas",key:"storyteller"},
+  {n:64,q:"Me energiza cada vez que anticipo las necesidades de otros sin que digan una palabra",key:"empathizer"},
+  {n:65,q:"Me energiza pensar fuera de la caja",key:"brainstormer"},
+  {n:66,q:"Aprendo cosas nuevas más rápido que los demás",key:"philomath"},
+  {n:67,q:"Creo que la competencia es el mejor impulsor para lograr la excelencia",key:"winner"},
+  {n:68,q:"Es natural para mí mantenerme a mí mismo y a los demás enfocados en la tarea",key:"focus_expert"},
+  {n:69,q:"Creo que cumplir los compromisos define la reputación de una persona",key:"deliverer"},
+  {n:70,q:"Es natural para mí energizar a las personas para que actúen",key:"catalyst"},
+  {n:71,q:"Es natural para mí establecer rutinas, horarios, cronogramas y plazos",key:"time_keeper"},
+  {n:72,q:"Creo que todos deberían ayudarse mutuamente para alcanzar su máximo potencial",key:"coach"},
+  {n:73,q:"Me emociona cada vez que estoy a cargo",key:"commander"},
+  {n:74,q:"Disfruto pensar en todas las formas alternativas de encontrar el mejor camino",key:"strategist"},
+  {n:75,q:"Creo que la mejor forma de lograr el éxito es enfocándose en una cosa",key:"focus_expert"},
+  {n:76,q:"Creo que una gran idea es más importante que su implementación",key:"brainstormer"},
+  {n:77,q:"Creo que la teoría siempre debe preceder a la práctica",key:"thinker"},
+  {n:78,q:"Cuando escucho que algo es demasiado ambicioso o imposible, me emociona hacerlo",key:"self_believer"},
+  {n:79,q:"Creo que hay problemas en todas partes esperando ser resueltos",key:"problem_solver"},
+  {n:80,q:"Creo que el éxito no se limita al dinero o al prestigio",key:"believer"},
+  {n:81,q:"Creo que las acciones hablan más que las palabras",key:"catalyst"},
+  {n:82,q:"Naturalmente comparo mis resultados con los de otros y, por lo tanto, siempre me esfuerzo por ser el mejor",key:"winner"},
+  {n:83,q:"Me emociona los cambios repentinos, los desvíos imprevistos y las sorpresas",key:"chameleon"},
+  {n:84,q:"Con frecuencia me emociono sin otra razón que la de estar vivo",key:"optimist"},
+  {n:85,q:"Encuentro satisfacción en encontrar las palabras exactas para crear el mensaje más poderoso",key:"storyteller"},
+  {n:86,q:"Creo que los hechos y los números son la mejor prueba de cualquier punto de vista",key:"analyst"},
+  {n:87,q:"Creo que las sorpresas son geniales cuando están planeadas con antelación",key:"time_keeper"},
+  {n:88,q:"Creo que nada es imposible si crees en ti mismo",key:"self_believer"},
+  {n:89,q:"Creo que aprender un poco de cada campo es mejor que centrarse solo en uno",key:"philomath"},
+  {n:90,q:"Es natural para mí captar la atención de las personas",key:"storyteller"},
+  {n:91,q:"Disfruto comenzar algo nuevo, aunque no sea yo quien lo termine",key:"catalyst"},
+  {n:92,q:"Creo que podemos llegar a mejores soluciones a través de la confrontación abierta",key:"commander"},
+  {n:93,q:"Creo que no hay que estar de acuerdo con alguien para entender cómo se siente",key:"empathizer"},
+  {n:94,q:"Creo que los pensamientos profundos no se pueden apresurar: necesitan tiempo para incubarse",key:"thinker"},
+  {n:95,q:"Creo que incluso la paz más desventajosa es mejor que cualquier conflicto directo",key:"peace_keeper"},
+  {n:96,q:"Creo que las historias son la mejor manera de transmitir un mensaje",key:"storyteller"},
+  {n:97,q:"Creo que ver el vaso medio lleno o medio vacío es una elección personal",key:"optimist"},
+  {n:98,q:"Me impulsa la sensación de un propósito mayor",key:"believer"},
+  {n:99,q:"Me energiza el mero hecho de aprender algo nuevo, sin importar qué sea",key:"philomath"},
+  {n:100,q:"Creo que no se puede resolver un rompecabezas mirando cada pieza individualmente",key:"strategist"},
+  {n:101,q:"Soy bueno/a encontrando simplicidad en medio de la complejidad",key:"analyst"},
+  {n:102,q:"Es natural para mí alinear todo lo que hago con mis valores fundamentales",key:"believer"},
+  {n:103,q:"Soy bueno/a adoptando una perspectiva fresca y creativa incluso en las cosas más mundanas",key:"brainstormer"},
+  {n:104,q:"Soy bueno/a activando a las personas a mi alrededor y generando impulso",key:"catalyst"},
+  {n:105,q:"Soy bueno/a dejándome llevar por la corriente y enfocándome en el momento presente",key:"chameleon"},
+  {n:106,q:"Soy bueno/a detectando el potencial en los demás y ayudándoles a realizarlo",key:"coach"},
+  {n:107,q:"Es natural para mí ser directo y decisivo",key:"commander"},
+  {n:108,q:"Soy bueno/a haciendo que las cosas sucedan",key:"deliverer"},
+  {n:109,q:"Soy bueno/a haciendo que los demás se sientan escuchados, comprendidos e incluidos",key:"empathizer"},
+  {n:110,q:"Soy bueno/a determinando qué es importante y esencial para la tarea en cuestión",key:"focus_expert"},
+  {n:111,q:"Soy bueno/a haciendo que incluso las tareas más aburridas sean emocionantes",key:"optimist"},
+  {n:112,q:"Soy bueno/a manteniendo los conflictos a mi alrededor al mínimo",key:"peace_keeper"},
+  {n:113,q:"Soy bueno/a sacando lecciones de cualquier experiencia que atravieso",key:"philomath"},
+  {n:114,q:"Soy bueno/a evaluando riesgos",key:"problem_solver"},
+  {n:115,q:"Soy bueno/a infundir certeza y confianza en otras personas",key:"self_believer"},
+  {n:116,q:"Soy bueno/a explicando, describiendo y entreteniendo",key:"storyteller"},
+  {n:117,q:"Soy bueno/a pensando varios pasos por adelantado",key:"strategist"},
+  {n:118,q:"Es natural para mí ensayar conversaciones en mi mente que pretendo tener más tarde",key:"thinker"},
+  {n:119,q:"Soy bueno/a prestando atención a los detalles",key:"time_keeper"},
+  {n:120,q:"Soy bueno/a convirtiendo cualquier tarea mundana en un juego o desafío",key:"winner"}
+];
+
+// ── STATE ────────────────────────────────────────────────────────
+let answers=new Array(120).fill(50);
+let cur=0;
+let ttClosed=false;
+let radarInst=null;
+let userName='';
+
+// ── SLIDER ───────────────────────────────────────────────────────
+function onSlide(v){answers[cur]=+v;document.getElementById('slider').style.setProperty('--pct',v+'%')}
+function closeTT(){document.getElementById('tt').style.display='none';ttClosed=true}
+
+// ── NAVIGATION ───────────────────────────────────────────────────
+function show(id){
+  ['s-intro','s-test','s-results'].forEach(s=>{
+    const el=document.getElementById(s);
+    el.classList.remove('active');
+    el.style.display='';
+  });
+  document.getElementById(id).classList.add('active');
+}
+
+function startTest(){
+  const inp = document.getElementById('input-name');
+  const err = document.getElementById('name-error');
+  const name = inp ? inp.value.trim() : '';
+  if(!name){
+    if(err) err.style.display='block';
+    if(inp){ inp.style.borderColor='#ef4444'; inp.focus(); }
+    return;
+  }
+  userName = name;
+  if(err) err.style.display='none';
+  show('s-test');
+  renderQ();
+}
+
+function renderQ(){
+  const q=QUESTIONS[cur];
+  const pct=Math.max(1,Math.round(((cur+1)/120)*100));
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-count').textContent=(cur+1)+'/120';
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('q-text').textContent=q.q;
+  const sl=document.getElementById('slider');
+  sl.value=answers[cur];sl.style.setProperty('--pct',answers[cur]+'%');
+  document.getElementById('btn-back').style.visibility=cur>0?'visible':'hidden';
+  document.getElementById('btn-next').textContent=cur===119?'Ver mi reporte':'Siguiente';
+  document.getElementById('tt').style.display=(cur===0&&!ttClosed)?'block':'none';
+}
+
+function nextQ(){if(cur<119){cur++;renderQ();}else buildResults()}
+function prevQ(){if(cur>0){cur--;renderQ()}}
+function restartTest(){
+  answers=new Array(120).fill(50);cur=0;ttClosed=false;userName='';
+  const inp=document.getElementById('input-name');
+  if(inp){inp.value='';inp.style.borderColor='var(--light)';}
+  show('s-intro');
+}
+
+// ── BUILD RESULTS ─────────────────────────────────────────────────
+function buildResults(){
+  const scores={};
+  KEYS.forEach(k=>{scores[k]=0});
+  QUESTIONS.forEach((q,i)=>{scores[q.key]+=answers[i]});
+  KEYS.forEach(k=>{scores[k]=Math.round(scores[k]/6)});
+  const sorted=KEYS.slice().sort((a,b)=>scores[b]-scores[a]);
+  const top5=sorted.slice(0,5);
+
+  // family scores
+  const famScores={thinking:0,feeling:0,doing:0,motivating:0};
+  const famCount={thinking:0,feeling:0,doing:0,motivating:0};
+  KEYS.forEach(k=>{famScores[FAM[k]]+=scores[k];famCount[FAM[k]]++});
+  const famTotal=Object.values(famScores).reduce((a,b)=>a+b,0);
+  const famPct={};
+  Object.keys(famScores).forEach(f=>{famPct[f]=famTotal>0?Math.round((famScores[f]/famTotal)*100):25});
+
+  // name + date
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('es-PE',{year:'numeric',month:'long',day:'numeric'});
+  const titleEl = document.getElementById('report-name-title');
+  const subEl = document.getElementById('report-date-sub');
+  if(titleEl) titleEl.textContent = userName ? 'Reporte de ' + userName : 'Reporte de fortalezas';
+  if(subEl) subEl.textContent = 'Fecha: ' + dateStr;
+  const phName = document.getElementById('ph-name');
+  const phDate = document.getElementById('ph-date');
+  if(phName) phName.textContent = userName || '';
+  if(phDate) phDate.textContent = 'Test de Fortalezas HIGH5  ·  ' + dateStr;
+
+  buildTop5(top5,scores);
+  buildFamilies(famPct,famScores,famCount);
+  buildRadar(top5,scores);
+  buildAllBars(sorted,scores);
+
+  show('s-results');
+  buildAcademy();
+  setTimeout(()=>{
+    document.querySelectorAll('.bar-fill[data-w]').forEach(el=>{el.style.width=el.dataset.w+'%'});
+  },200);
+}
+
+function buildTop5(top5,scores){
+  const rankColors=['#F5C518','#C0C0C0','#CD7F32','#6366f1','#14b8a6'];
+  let html='';
+  top5.forEach((k,i)=>{
+    const q=QUALITIES[k];
+    const useList=q.use.map(u=>`<li>${u}</li>`).join('');
+    const woList=q.watchouts.map(w=>`<li>${w}</li>`).join('');
+    const careerTags=q.career.map(c=>`<span class="tag">${c}</span>`).join('');
+    const partnerTags=q.partners.map(p=>`<span class="tag">${p}</span>`).join('');
+    html+=`<div class="strength-card">
+      <div class="sc-header" onclick="toggleCard(this)">
+        <div class="sc-rank" style="background:${rankColors[i]}">${i+1}</div>
+        <div class="sc-title-wrap">
+          <div class="sc-name">${q.es}</div>
+          <div class="sc-domain">${q.domain}</div>
+        </div>
+        <span class="sc-score">${scores[k]}/100</span>
+        <span class="sc-arrow">▾</span>
+      </div>
+      <div class="sc-body${i===0?' open':''}">
+        <div class="sc-body-inner">
+          <div class="sc-block">
+            <h4>Definición completa</h4><p>${q.full}</p>
+          </div>
+          <div>
+            <div class="sc-block" style="margin-bottom:16px">
+              <h4>Cómo usarla más</h4><ul>${useList}</ul>
+            </div>
+            <div class="sc-block" style="margin-bottom:16px">
+              <h4>Puntos de atención</h4><ul>${woList}</ul>
+            </div>
+            <div class="sc-block" style="margin-bottom:16px">
+              <h4>Mejores socios</h4><div>${partnerTags}</div>
+            </div>
+            <div class="sc-block">
+              <h4>Aplicaciones de carrera</h4><div>${careerTags}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('top5-cards').innerHTML=html;
+}
+
+function toggleCard(header){
+  const body=header.nextElementSibling;
+  const arrow=header.querySelector('.sc-arrow');
+  const open=body.classList.contains('open');
+  body.classList.toggle('open',!open);
+  arrow.classList.toggle('open',!open);
+}
+
+function buildFamilies(famPct,famScores,famCount){
+  const famOrder=['thinking','feeling','doing','motivating'];
+  const sorted=[...famOrder].sort((a,b)=>famPct[b]-famPct[a]);
+  let gridHtml='',barsHtml='';
+  sorted.forEach(f=>{
+    const sz=Math.max(60,famPct[f]);
+    gridHtml+=`<div class="fam-card ${FAM_CLASS[f]}" style="min-height:${sz+60}px">
+      <div class="fam-pct">${famPct[f]}<span class="fam-unit">%</span></div>
+      <div class="fam-name">${FAM_NAMES[f]}</div>
+    </div>`;
+    barsHtml+=`<div class="bar-row">
+      <div class="bar-meta"><span style="font-weight:500">${FAM_NAMES[f]}</span><span style="color:var(--muted)">${famPct[f]}%</span></div>
+      <div class="bar-bg"><div class="bar-fill" data-w="${famPct[f]}" style="width:0%;background:${FAM_COLORS[f]}"></div></div>
+    </div>`;
+  });
+  document.getElementById('fam-grid').innerHTML=gridHtml;
+  document.getElementById('fam-bars').innerHTML=barsHtml;
+}
+
+function buildRadar(top5,scores){
+  const labels=top5.map(k=>QUALITIES[k].es);
+  const data=top5.map(k=>scores[k]);
+  // use distinct colors per point matching the screenshot palette
+  const POINT_COLORS=['#E05252','#D4A800','#4A7FA5','#C0505A','#2E8B75'];
+  const famColors=top5.map((_,i)=>POINT_COLORS[i]);
+
+  if(radarInst){radarInst.destroy()}
+  const ctx=document.getElementById('radarChart').getContext('2d');
+  radarInst=new Chart(ctx,{
+    type:'radar',
+    data:{
+      labels:labels,
+      datasets:[{
+        label:'Fortalezas',
+        data:data,
+        backgroundColor:'rgba(245,197,24,0.18)',
+        borderColor:'#F5C518',
+        borderWidth:2.5,
+        pointBackgroundColor:famColors,
+        pointBorderColor:'#ffffff',
+        pointBorderWidth:2,
+        pointRadius:7,
+        pointHoverRadius:9
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:true,
+      plugins:{legend:{display:false},tooltip:{
+        callbacks:{
+          label:ctx=>`${ctx.label}: ${ctx.raw}/100`
+        }
+      }},
+      scales:{r:{
+        min:0,max:100,
+        ticks:{display:false,stepSize:20},
+        grid:{color:'rgba(0,0,0,0.08)',lineWidth:1},
+        angleLines:{color:'rgba(0,0,0,0.08)',lineWidth:1},
+        pointLabels:{
+          font:{family:'DM Sans',size:12,weight:'400'},
+          color:'#374151',
+          padding:12
+        }
+      }}
+    }
+  });
+
+  let legendHtml='';
+  top5.forEach((k,i)=>{
+    legendHtml+=`<div class="leg-row">
+      <div class="leg-dot" style="background:${famColors[i]};width:12px;height:12px;border-radius:50%;flex-shrink:0"></div>
+      <span style="font-size:14px"><strong>${QUALITIES[k].es}</strong> — ${scores[k]}/100</span>
+    </div>`;
+  });
+  document.getElementById('radar-legend').innerHTML=legendHtml;
+}
+
+function buildAllBars(sorted,scores){
+  let html='';
+  sorted.forEach((k,i)=>{
+    html+=`<div class="bar-row">
+      <div class="bar-meta">
+        <span style="font-weight:500">${QUALITIES[k].es}</span>
+        <span style="color:var(--muted);font-size:12px">${QUALITIES[k].domain} · ${scores[k]}/100</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" data-w="${scores[k]}" style="width:0%;background:${COLORS[Math.min(i,19)]}"></div></div>
+    </div>`;
+  });
+  document.getElementById('all-bars-full').innerHTML=html;
+}
+
+function showTab(id){
+  document.querySelectorAll('.res-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  if(id==='t-academia'){setTimeout(updateAcadProgress,100);}
+  setTimeout(()=>{
+    document.querySelectorAll('.bar-fill[data-w]').forEach(el=>{el.style.width=el.dataset.w+'%'});
+  },100);
+}
+
+function copyResults(){
+  const scores={};
+  KEYS.forEach(k=>{scores[k]=0});
+  QUESTIONS.forEach((q,i)=>{scores[q.key]+=answers[i]});
+  KEYS.forEach(k=>{scores[k]=Math.round(scores[k]/6)});
+  const sorted=KEYS.slice().sort((a,b)=>scores[b]-scores[a]);
+  let txt='MIS FORTALEZAS HIGH5 (Español)\n\nTOP 5:\n';
+  sorted.slice(0,5).forEach((k,i)=>{txt+=`${i+1}. ${QUALITIES[k].es}: ${scores[k]}/100\n`});
+  txt+='\nTODAS (20):\n';
+  sorted.forEach(k=>{txt+=`${QUALITIES[k].es}: ${scores[k]}/100\n`});
+  navigator.clipboard.writeText(txt).then(()=>alert('¡Resultados copiados!')).catch(()=>alert(txt));
+}
+
+function downloadPDF(){
+  // force top5 tab active
+  document.querySelectorAll('.res-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('t-perfil').classList.add('active');
+  document.querySelectorAll('.bar-fill[data-w]').forEach(el=>{el.style.width=el.dataset.w+'%'});
+
+  // snapshot the canvas → <img> so it prints reliably
+  const canvas = document.getElementById('radarChart');
+  let snapImg = document.getElementById('radar-snap');
+  if(!snapImg){
+    snapImg = document.createElement('img');
+    snapImg.id = 'radar-snap';
+    snapImg.style.cssText = 'width:100%;max-width:320px;display:none';
+    canvas.parentNode.insertBefore(snapImg, canvas);
+  }
+  try{
+    snapImg.src = canvas.toDataURL('image/png');
+    snapImg.style.display = 'block';
+    canvas.style.display = 'none';
+  }catch(e){}
+
+  const orig = document.title;
+  if(userName) document.title = 'Reporte HIGH5 — ' + userName;
+
+  setTimeout(()=>{
+    window.print();
+    // restore canvas after print dialog closes
+    setTimeout(()=>{
+      document.title = orig;
+      canvas.style.display = '';
+      if(snapImg) snapImg.style.display = 'none';
+    }, 1000);
+  }, 300);
+}
+
+// ══════════════════════════════════════════════════
+// ACADEMIA DE FORTALEZAS
+// ══════════════════════════════════════════════════
+
+const ACADEMY_MODULES = [
+  {
+    id:1, icon:'🧭', color:'#F5C518', badge:'free', badgeClass:'badge-free',
+    title:'Fundamentos de las fortalezas',
+    sub:'Comprende qué son las fortalezas y por qué importan',
+    lessons:[
+      {
+        id:'1-1',
+        title:'¿Qué es una fortaleza HIGH5?',
+        type:'📖 Lectura · 5 min',
+        desc:'Definición científica y los 5 criterios que distinguen una fortaleza',
+        content:`
+<h4>¿Qué hace que algo sea una fortaleza?</h4>
+<p>Una fortaleza HIGH5 no es simplemente algo en lo que eres bueno/a. Según la psicología positiva, una fortaleza verdadera cumple 5 criterios simultáneamente:</p>
+<ul>
+  <li><strong>Natural:</strong> La usas sin esfuerzo consciente — simplemente fluye.</li>
+  <li><strong>Energizante:</strong> Cuando la aplicas, sientes que te recarga, no que te agota.</li>
+  <li><strong>Reconocida:</strong> Otros también la perciben como parte de quién eres.</li>
+  <li><strong>Alineada con valores:</strong> Va de acuerdo con lo que consideras importante y correcto.</li>
+  <li><strong>Repetida:</strong> Es un patrón consistente en tus pensamientos, decisiones y acciones.</li>
+</ul>
+<h4>La diferencia entre talento, habilidad y fortaleza</h4>
+<ul>
+  <li><strong>Talento:</strong> Un patrón natural de pensamiento o sentimiento (innato).</li>
+  <li><strong>Habilidad:</strong> Algo que puedes aprender con práctica (adquirido).</li>
+  <li><strong>Fortaleza:</strong> Un talento desarrollado con conocimiento y práctica — el nivel más alto.</li>
+</ul>
+<blockquote>"La gestión basada en fortalezas no es ignorar las debilidades. Es invertir el tiempo mayoritariamente en lo que ya haces bien para alcanzar la excelencia." — Martin Seligman</blockquote>
+<h4>¿Por qué enfocarse en fortalezas y no en debilidades?</h4>
+<p>La investigación de Gallup con más de 10 millones de personas muestra que quienes usan sus fortalezas diariamente están 6 veces más comprometidos en el trabajo, son 3 veces más propensos a reportar alta calidad de vida, y son más productivos. Corregir debilidades solo te lleva a la mediocridad; desarrollar fortalezas te lleva a la excelencia.</p>`,
+        reflect:['¿Cuándo fue la última vez que realizaste una tarea y el tiempo voló porque estabas completamente absorbido/a?','¿Qué actividades te dejan con más energía en lugar de menos?','¿Qué haces de forma natural que sorprende a otros porque parece difícil para ellos?'],
+        exercise:'<p><strong>Ejercicio: El mapa de energía (10 min)</strong></p><ol><li>Toma una hoja y divide en dos columnas: "Me da energía" y "Me quita energía".</li><li>Lista 5 actividades recientes en cada columna.</li><li>Revisa la columna "Me da energía" — ¿qué fortalezas de tu perfil HIGH5 están detrás de esas actividades?</li><li>Comparte el patrón que descubres con un compañero/a.</li></ol>'
+      },
+      {
+        id:'1-2',
+        title:'Cómo leer tu perfil de fortalezas',
+        type:'📖 Lectura · 6 min',
+        desc:'Interpreta correctamente tu ranking, puntajes y las 4 familias',
+        content:`
+<h4>Tu ranking no es una jerarquía rígida</h4>
+<p>Las fortalezas 1 a 5 son tu HIGH5 — tu zona de mayor potencial. No significa que las fortalezas 6-20 sean "malas"; simplemente son las que menos energía te dan cuando las usas. El ranking refleja <em>frecuencia de energía</em>, no valor absoluto.</p>
+<h4>Qué significa el puntaje (0-100)</h4>
+<ul>
+  <li><strong>85-100:</strong> Fortaleza dominante. La usas constantemente sin darte cuenta.</li>
+  <li><strong>65-84:</strong> Fortaleza sólida. Aparece en muchas situaciones de tu vida.</li>
+  <li><strong>40-64:</strong> Fortaleza emergente. Presente pero aún no totalmente desarrollada.</li>
+  <li><strong>0-39:</strong> Área neutral. No es tu fuente principal de energía.</li>
+</ul>
+<h4>Las 4 familias de fortalezas</h4>
+<ul>
+  <li>🔵 <strong>Pensando (Thinking):</strong> Analista, Pensador, Estratega, Generador de ideas, Amante del aprendizaje, Brainstormer. Energía cognitiva e intelectual.</li>
+  <li>🟡 <strong>Sintiendo (Feeling):</strong> Creyente, Empático, Optimista, Pacificador. Energía emocional y relacional.</li>
+  <li>🔴 <strong>Haciendo (Doing):</strong> Cumplidor, Camaleón, Experto en enfoque, Guardián del tiempo, Solucionador, Ganador. Energía de ejecución.</li>
+  <li>🟢 <strong>Motivando (Motivating):</strong> Catalizador, Coach, Líder, Creyente en sí mismo, Narrador. Energía de influencia.</li>
+</ul>
+<h4>Tu distribución entre familias</h4>
+<p>Una persona con mayoría de fortalezas en "Pensando" tenderá a reflexionar antes de actuar. Alguien dominante en "Haciendo" prefiere ejecutar y ajustar después. No hay combinación mejor que otra — cada perfil tiene superpoderes únicos.</p>`,
+        reflect:['¿Tu distribución por familias te sorprendió o confirma lo que ya sabías de ti?','¿Hay alguna familia con 0% que notes como un punto ciego en tu forma de trabajar?','¿Cómo se compara tu familia dominante con la de tus compañeros más cercanos?'],
+        exercise:'<p><strong>Ejercicio: Foto de familia (8 min)</strong></p><ol><li>Anota tu familia dominante y el porcentaje.</li><li>Piensa en 3 situaciones recientes donde esa familia se manifestó claramente.</li><li>Identifica qué familia está menos representada en tu perfil.</li><li>Reflexiona: ¿en qué momento del día o semana necesitas "pedir prestado" esa familia a alguien más?</li></ol>'
+      },
+      {
+        id:'1-3',
+        title:'Fortalezas vs. debilidades: el cambio de mentalidad',
+        type:'📖 Lectura · 5 min',
+        desc:'Por qué gestionar desde fortalezas produce mejores resultados',
+        content:`
+<h4>El modelo tradicional: corregir debilidades</h4>
+<p>Durante décadas, el desarrollo personal y profesional se centró en identificar lo que no sabes hacer bien y trabajarlo hasta llegar al promedio. El problema: llevar una debilidad del nivel 3 al 5 requiere enorme esfuerzo, y el resultado es mediocridad. Llevar una fortaleza del nivel 7 al 10 requiere el mismo esfuerzo, y el resultado es excelencia.</p>
+<h4>El modelo basado en fortalezas</h4>
+<p>No ignora las debilidades — las gestiona estratégicamente:</p>
+<ul>
+  <li><strong>Gestionar debilidades:</strong> Hacerlas "suficientemente buenas" para no obstaculizar, mediante sistemas, personas complementarias o hábitos compensatorios.</li>
+  <li><strong>Desarrollar fortalezas:</strong> Invertir la energía principal en llevar tus fortalezas al nivel de excelencia.</li>
+</ul>
+<h4>Las 3 estrategias para manejar una debilidad</h4>
+<ul>
+  <li><strong>Delegar:</strong> Encuentra a alguien cuya fortaleza sea tu debilidad.</li>
+  <li><strong>Sistematizar:</strong> Crea procesos o herramientas que compensen la debilidad.</li>
+  <li><strong>Desarrollar mínimamente:</strong> Solo hasta el nivel en que no sea un obstáculo.</li>
+</ul>
+<blockquote>"No trates de ser bueno en todo. Sé extraordinario en algunas cosas y gestiona inteligentemente el resto." — Tom Rath, StrengthsFinder 2.0</blockquote>`,
+        reflect:['¿Cuánto tiempo de tu semana dedicas a actividades que usan tus fortalezas TOP 5?','¿Hay alguna "debilidad" que en realidad es la ausencia de una fortaleza que no te interesa desarrollar?','¿Qué pasaría si pudieras rediseñar 20% de tu trabajo para usar más tus fortalezas?'],
+        exercise:'<p><strong>Ejercicio: Auditoría de tiempo (15 min)</strong></p><ol><li>Toma tu agenda de la semana pasada.</li><li>Clasifica cada actividad como: "Usa mis fortalezas TOP 5" / "Neutral" / "Va contra mis fortalezas".</li><li>Calcula el porcentaje de tiempo en cada categoría.</li><li>Identifica una actividad de la categoría "Neutral" que podrías rediseñar para usar más tus fortalezas.</li></ol>'
+      }
+    ]
+  },
+  {
+    id:2, icon:'🔬', color:'#22c77a', badge:'core', badgeClass:'badge-core',
+    title:'Aplicación práctica en el trabajo',
+    sub:'Estrategias concretas para usar tus fortalezas cada día',
+    lessons:[
+      {
+        id:'2-1',
+        title:'Cómo activar tus fortalezas intencionalmente',
+        type:'📖 Lectura · 7 min',
+        desc:'Técnicas para usar tus fortalezas TOP 5 de forma deliberada',
+        content:`
+<h4>El ciclo de activación de fortalezas</h4>
+<p>Conocer tus fortalezas es el primer paso. El verdadero cambio ocurre cuando las activas conscientemente. El ciclo tiene 4 fases:</p>
+<ul>
+  <li><strong>1. Reconocer:</strong> Notar cuándo tu fortaleza está operando (o podría operar).</li>
+  <li><strong>2. Nombrar:</strong> Llamarla por su nombre — "aquí está actuando mi [fortaleza]".</li>
+  <li><strong>3. Aplicar:</strong> Decidir conscientemente usarla para el reto presente.</li>
+  <li><strong>4. Reflexionar:</strong> Evaluar cómo impactó el resultado.</li>
+</ul>
+<h4>La técnica del "botón de fortaleza"</h4>
+<p>Antes de una reunión importante, presentación o tarea difícil, pregúntate: <em>¿cuál de mis TOP 5 fortalezas puedo activar aquí?</em> Por ejemplo:</p>
+<ul>
+  <li>Si tienes <strong>Narrador</strong> → estructura tu argumento como una historia.</li>
+  <li>Si tienes <strong>Analista</strong> → prepara datos concretos que respalden tu postura.</li>
+  <li>Si tienes <strong>Empático</strong> → comienza leyendo la sala antes de hablar.</li>
+  <li>Si tienes <strong>Catalizador</strong> → propón un primer paso concreto al final.</li>
+</ul>
+<h4>Job crafting: rediseña tu trabajo desde tus fortalezas</h4>
+<p>El "job crafting" es la técnica de modificar tu rol actual para que se alinee más con tus fortalezas, sin necesariamente cambiar de trabajo. Puedes rediseñar:</p>
+<ul>
+  <li><strong>Tareas:</strong> Añadir o eliminar responsabilidades según tus fortalezas.</li>
+  <li><strong>Relaciones:</strong> Buscar colaborar más con personas cuyas fortalezas complementan las tuyas.</li>
+  <li><strong>Propósito:</strong> Reencuadrar el significado de tu trabajo a través del lente de tus fortalezas.</li>
+</ul>`,
+        reflect:['¿En qué momento de tu jornada laboral tienes más oportunidad de usar tu fortaleza #1?','¿Hay una tarea que actualmente no disfrutas y que podrías transformar usando una de tus fortalezas?','¿Cómo comunicarías a tu equipo qué tipo de tareas activan mejor tu energía?'],
+        exercise:'<p><strong>Ejercicio: Plan de activación semanal (15 min)</strong></p><ol><li>Escribe tus 5 fortalezas principales en una hoja.</li><li>Para cada una, identifica UNA tarea concreta de tu trabajo actual donde puedas usarla más esta semana.</li><li>Comprométete a hacer esas 5 cosas antes del viernes.</li><li>Al final de la semana, evalúa: ¿cuál de las 5 tuvo mayor impacto?</li></ol>'
+      },
+      {
+        id:'2-2',
+        title:'Fortalezas en equipo: colaborar desde la complementariedad',
+        type:'📖 Lectura · 6 min',
+        desc:'Construye equipos donde cada fortaleza tiene un rol',
+        content:`
+<h4>Por qué los equipos complementarios superan a los equipos de "estrellas"</h4>
+<p>Un equipo donde todos tienen las mismas fortalezas tiene puntos ciegos enormes. Un equipo diverso en fortalezas puede cubrirse mutuamente y abordar cualquier reto desde múltiples ángulos.</p>
+<h4>Los roles que cada familia aporta al equipo</h4>
+<ul>
+  <li>🔵 <strong>Pensando:</strong> Analizan, planifican, encuentran problemas antes de que ocurran.</li>
+  <li>🟡 <strong>Sintiendo:</strong> Cohesionan, empatizan, mantienen los valores del equipo.</li>
+  <li>🔴 <strong>Haciendo:</strong> Ejecutan, cumplen, organizan y logran resultados.</li>
+  <li>🟢 <strong>Motivando:</strong> Inspiran, lideran, comunican y movilizan a otros.</li>
+</ul>
+<h4>El mapa de fortalezas del equipo</h4>
+<p>Una herramienta poderosa para equipos: cada miembro comparte su TOP 5, y juntos mapean qué familias están bien cubiertas y cuáles son puntos ciegos del equipo. Luego asignan responsabilidades alineadas con las fortalezas de cada uno.</p>
+<h4>Navegando los conflictos entre fortalezas opuestas</h4>
+<p>A veces las fortalezas chocan: un <strong>Catalizador</strong> quiere arrancar de inmediato, mientras el <strong>Analista</strong> quiere más datos. Un <strong>Pensador</strong> prefiere reflexionar en silencio, mientras el <strong>Narrador</strong> quiere discutir todo en voz alta. Reconocer que estas tensiones vienen de fortalezas diferentes — no de personalidades difíciles — transforma el conflicto en colaboración.</p>`,
+        reflect:['¿Con qué compañero/a tienes más fricción? ¿Qué fortalezas crees que tiene esa persona?','¿Qué familia de fortalezas crees que le falta a tu equipo actual?','¿Cómo cambiaría la dinámica de tu equipo si todos conocieran el perfil HIGH5 de cada uno?'],
+        exercise:'<p><strong>Ejercicio: Mapa de fortalezas del equipo (20 min)</strong></p><ol><li>Pide a 3 compañeros/as que compartan sus TOP 3 fortalezas contigo.</li><li>Crea una tabla con los nombres y sus fortalezas.</li><li>Identifica: ¿qué familia tiene más representación? ¿Cuál tiene menos?</li><li>Propón una forma concreta de asignar roles en el próximo proyecto basándote en ese mapa.</li></ol>'
+      },
+      {
+        id:'2-3',
+        title:'Fortalezas y desarrollo de carrera',
+        type:'📖 Lectura · 6 min',
+        desc:'Alinea tus fortalezas con tu trayectoria profesional',
+        content:`
+<h4>El principio de alineación carrera-fortalezas</h4>
+<p>Las personas que trabajan en roles alineados con sus fortalezas reportan mayor satisfacción, menos burnout y mejores resultados. No es coincidencia — cuando haces lo que naturalmente energiza, puedes sostener un rendimiento alto sin desgastarte.</p>
+<h4>Tres tipos de alineación</h4>
+<ul>
+  <li><strong>Alineación perfecta:</strong> Tu rol actual usa tus TOP 5 fortalezas la mayor parte del tiempo. Maximiza este estado.</li>
+  <li><strong>Alineación parcial:</strong> Tu rol usa algunas fortalezas pero no todas. Busca formas de ampliar el uso de las fortalezas que no estás usando.</li>
+  <li><strong>Desalineación:</strong> Tu rol requiere constantemente lo contrario de tus fortalezas. Considera un cambio de rol, área o empresa.</li>
+</ul>
+<h4>Cómo presentar tus fortalezas en una entrevista</h4>
+<p>En lugar de decir "soy una persona organizada", di: "Mi fortaleza de Guardián del tiempo me permite crear sistemas de seguimiento que han reducido los retrasos en proyectos en un 30%." Las fortalezas se vuelven poderosas cuando van acompañadas de evidencia concreta.</p>
+<h4>Matriz de compatibilidad: fortaleza + carrera</h4>
+<p>Cada fortaleza tiene campos donde naturalmente brilla. Revisa las aplicaciones de carrera de tus TOP 5 en tu reporte personal y busca la intersección entre tus fortalezas dominantes y roles que te interesen.</p>`,
+        reflect:['¿Qué porcentaje de tu trabajo actual usa tus fortalezas TOP 5?','Si pudieras diseñar tu trabajo ideal, ¿qué tres actividades tendría que incluir obligatoriamente?','¿Hay una fortaleza tuya que sientes que no estás usando profesionalmente? ¿Por qué?'],
+        exercise:'<p><strong>Ejercicio: Entrevista de fortalezas (20 min)</strong></p><ol><li>Escoge tu fortaleza #1.</li><li>Escribe 3 historias concretas de tu vida (trabajo, universidad, voluntariado) donde esa fortaleza tuvo un impacto positivo medible.</li><li>Usa el formato: "Situación → Acción desde mi fortaleza → Resultado concreto".</li><li>Practica contarlas en voz alta en 90 segundos cada una.</li></ol>'
+      }
+    ]
+  },
+  {
+    id:3, icon:'🔗', color:'#8b5cf6', badge:'adv', badgeClass:'badge-adv',
+    title:'Gestionar desde la psicología positiva',
+    sub:'Marco teórico y aplicaciones en liderazgo',
+    lessons:[
+      {
+        id:'3-1',
+        title:'El modelo PERMA y las fortalezas',
+        type:'📖 Lectura · 7 min',
+        desc:'Cómo las fortalezas alimentan el bienestar y la motivación sostenida',
+        content:`
+<h4>¿Qué es el modelo PERMA?</h4>
+<p>Martin Seligman, fundador de la psicología positiva, propone que el bienestar pleno tiene 5 elementos:</p>
+<ul>
+  <li><strong>P — Positive Emotions (Emociones positivas):</strong> Sentir alegría, gratitud, esperanza.</li>
+  <li><strong>E — Engagement (Compromiso):</strong> Estar en "flow", completamente absorbido en una actividad.</li>
+  <li><strong>R — Relationships (Relaciones):</strong> Conexiones auténticas y de apoyo mutuo.</li>
+  <li><strong>M — Meaning (Propósito):</strong> Sentir que lo que haces importa más allá de ti.</li>
+  <li><strong>A — Accomplishment (Logros):</strong> Alcanzar metas y sentir competencia.</li>
+</ul>
+<h4>El vínculo entre fortalezas y PERMA</h4>
+<p>Usar tus fortalezas activa naturalmente todos los elementos PERMA: genera emociones positivas (energía), crea estados de flow (compromiso), facilita conexiones auténticas (relaciones), alinea con tus valores (propósito) y produce resultados visibles (logros). Por eso las fortalezas son el camino más directo al bienestar sostenible.</p>
+<h4>El flujo (flow) y las fortalezas</h4>
+<p>Mihaly Csikszentmihalyi define el flow como el estado óptimo donde el reto y la habilidad se equilibran perfectamente. Tus fortalezas son el camino más directo al flow: cuando usas lo que naturalmente haces bien en tareas suficientemente desafiantes, entras en ese estado donde el tiempo pasa sin darte cuenta.</p>`,
+        reflect:['¿Cuándo fue la última vez que experimentaste flow en el trabajo?','¿Cuál elemento de PERMA crees que más potencian tus fortalezas actuales?','¿Hay algún elemento de PERMA donde te sientas deficiente? ¿Qué fortaleza podría ayudarte a fortalecerlo?'],
+        exercise:'<p><strong>Ejercicio: Diario PERMA-Fortalezas (7 días)</strong></p><ol><li>Durante una semana, al final de cada día escribe 1 momento donde usaste una fortaleza.</li><li>Para ese momento, identifica qué elemento PERMA se activó (emoción, flow, relación, propósito o logro).</li><li>Al final de la semana, revisa qué elementos PERMA aparecieron más y cuáles menos.</li></ol>'
+      },
+      {
+        id:'3-2',
+        title:'Liderazgo basado en fortalezas',
+        type:'📖 Lectura · 7 min',
+        desc:'Cómo los líderes efectivos identifican y potencian las fortalezas de su equipo',
+        content:`
+<h4>El líder que multiplica fortalezas</h4>
+<p>Hay dos tipos de líderes: los que reducen la inteligencia colectiva del equipo (Diminishers) y los que la multiplican (Multipliers). Los líderes basados en fortalezas son naturalmente Multipliers: ven el potencial de cada persona y crean condiciones para que ese potencial florezca.</p>
+<h4>Las 4 prácticas del líder basado en fortalezas</h4>
+<ul>
+  <li><strong>1. Mapear:</strong> Conocer las fortalezas de cada miembro del equipo.</li>
+  <li><strong>2. Asignar:</strong> Distribuir responsabilidades alineadas con esas fortalezas.</li>
+  <li><strong>3. Reconocer:</strong> Nombrar y celebrar cuando alguien usa sus fortalezas efectivamente.</li>
+  <li><strong>4. Desarrollar:</strong> Crear retos que estiren las fortalezas de cada persona.</li>
+</ul>
+<h4>Feedback desde fortalezas</h4>
+<p>El feedback tradicional se centra en lo que salió mal. El feedback basado en fortalezas empieza por lo que funcionó y por qué, luego identifica qué fortaleza estuvo detrás de ese éxito, y finalmente sugiere cómo aplicar esa misma fortaleza en áreas de mejora.</p>
+<blockquote>"La gente no abandona trabajos. Abandona gerentes." Dar feedback desde fortalezas construye la relación líder-colaborador más que cualquier incentivo.</blockquote>`,
+        reflect:['¿Tu líder actual conoce tus fortalezas? ¿Las tiene en cuenta al asignarte tareas?','Si fueras líder, ¿cómo cambiarías la forma en que asignas proyectos a tu equipo?','¿Hay alguien en tu equipo cuyo potencial sientes que no está siendo aprovechado?'],
+        exercise:'<p><strong>Ejercicio: Conversación de fortalezas (15 min)</strong></p><ol><li>Elige a un compañero/a o colaborador/a.</li><li>Tengan una conversación de 10 minutos donde cada uno comparte su TOP 3 HIGH5.</li><li>Identifiquen: ¿cómo se complementan? ¿En qué proyecto futuro podrían colaborar desde esas fortalezas?</li><li>Documenten un acuerdo concreto de cómo trabajarán juntos.</li></ol>'
+      },
+      {
+        id:'3-3',
+        title:'Fortalezas en contextos académicos',
+        type:'📖 Lectura · 6 min',
+        desc:'Cómo aplicar tus fortalezas en el estudio, la investigación y la tesis',
+        content:`
+<h4>Fortalezas y estilos de aprendizaje</h4>
+<p>Tus fortalezas determinan en gran medida cómo aprendes mejor:</p>
+<ul>
+  <li><strong>Analista / Pensador / Estratega:</strong> Aprendes mejor con marcos teóricos, diagramas y tiempo de reflexión individual antes de discutir.</li>
+  <li><strong>Coach / Empático / Pacificador:</strong> Aprendes mejor en grupos colaborativos, discusiones y trabajo en equipo.</li>
+  <li><strong>Catalizador / Cumplidor / Guardián del tiempo:</strong> Aprendes mejor con proyectos prácticos, deadlines claros y resultados tangibles.</li>
+  <li><strong>Narrador / Generador de ideas / Amante del aprendizaje:</strong> Aprendes mejor cuando puedes explorar conexiones entre temas y presentar lo aprendido.</li>
+</ul>
+<h4>Fortalezas en el proceso de tesis o investigación</h4>
+<ul>
+  <li><strong>Analista:</strong> Ideal para revisión de literatura y análisis estadístico.</li>
+  <li><strong>Estratega:</strong> Ideal para el diseño metodológico y la estructura del argumento.</li>
+  <li><strong>Pensador:</strong> Ideal para el marco teórico y la discusión profunda.</li>
+  <li><strong>Narrador:</strong> Ideal para la redacción y las conclusiones.</li>
+  <li><strong>Catalizador:</strong> Ideal para arrancar el proceso cuando hay bloqueo.</li>
+</ul>
+<h4>Comunicación académica desde tus fortalezas</h4>
+<p>En presentaciones académicas, defensas de tesis o exposiciones, usa tus fortalezas para diferenciarte: si tienes <strong>Narrador</strong>, cuenta la historia de tu investigación. Si tienes <strong>Analista</strong>, muestra los datos de forma visual. Si tienes <strong>Empático</strong>, conecta con lo que importa a tu audiencia.</p>`,
+        reflect:['¿Cómo se manifiestan tus fortalezas en tu forma de estudiar o investigar?','¿Qué etapa de un proyecto académico (diseño, recolección, análisis, escritura) disfrutas más? ¿Qué fortaleza está detrás?','¿Hay alguna fortaleza de tu perfil que podrías usar más en tu desarrollo académico?'],
+        exercise:'<p><strong>Ejercicio: Fortalezas en tu proyecto actual (20 min)</strong></p><ol><li>Piensa en un proyecto académico o de investigación que tengas en curso.</li><li>Identifica qué etapa está más atascada o es menos disfrutable.</li><li>Selecciona una de tus TOP 5 fortalezas que podría desbloquearte en esa etapa.</li><li>Escribe 3 acciones concretas que harías esta semana aplicando esa fortaleza a esa etapa.</li></ol>'
+      }
+    ]
+  },
+  {
+    id:4, icon:'🚀', color:'#f97316', badge:'adv', badgeClass:'badge-adv',
+    title:'De la reflexión a la acción',
+    sub:'Plan personal de desarrollo basado en tus fortalezas',
+    lessons:[
+      {
+        id:'4-1',
+        title:'El plan de 90 días para desarrollar tus fortalezas',
+        type:'📖 Lectura · 6 min',
+        desc:'Estructura un plan concreto para llevar tus fortalezas al siguiente nivel',
+        content:`
+<h4>Por qué 90 días es el horizonte ideal</h4>
+<p>Suficientemente corto para mantener el foco y la energía, suficientemente largo para ver cambios reales. En 90 días puedes pasar de "conocer" una fortaleza a "vivir" esa fortaleza.</p>
+<h4>La estructura del plan</h4>
+<ul>
+  <li><strong>Días 1-30 (Explorar):</strong> Observa y registra cuándo y cómo aparece tu fortaleza #1 naturalmente. No hagas nada diferente aún — solo observa.</li>
+  <li><strong>Días 31-60 (Activar):</strong> Busca activamente 3 situaciones por semana donde puedas usar esa fortaleza intencionalmente. Usa el "botón de fortaleza".</li>
+  <li><strong>Días 61-90 (Integrar):</strong> Rediseña un aspecto importante de tu trabajo o estudio para que esa fortaleza sea el centro, no la excepción.</li>
+</ul>
+<h4>Métricas de progreso</h4>
+<p>Para cada mes, mide:</p>
+<ul>
+  <li>¿Cuántas veces activé mi fortaleza intencionalmente? (Meta: 3x/semana)</li>
+  <li>¿Qué impacto concreto tuvo en un resultado? (1 historia por semana)</li>
+  <li>¿Cómo está mi nivel de energía comparado con el mes anterior? (Escala 1-10)</li>
+</ul>`,
+        reflect:['¿Cuál de tus TOP 5 fortalezas tiene más potencial de desarrollo en este momento de tu vida?','¿Qué obstáculo principal te ha impedido usar esa fortaleza más plenamente?','¿A quién podrías pedirle que sea tu "compañero de fortalezas" para este plan de 90 días?'],
+        exercise:'<p><strong>Ejercicio: Mi plan de 90 días (25 min)</strong></p><ol><li>Elige la fortaleza que quieres desarrollar este trimestre.</li><li>Escribe una "declaración de intención": "En 90 días, mi fortaleza de [X] se manifestará cuando [situación específica] haciendo [acción concreta]".</li><li>Define 1 micro-acción para esta semana, 1 para el mes, 1 para los 90 días.</li><li>Comparte el plan con alguien de confianza que te ayude a rendirte cuentas.</li></ol>'
+      },
+      {
+        id:'4-2',
+        title:'Gestionar el exceso de tus fortalezas',
+        type:'📖 Lectura · 5 min',
+        desc:'Cuándo una fortaleza se convierte en un obstáculo',
+        content:`
+<h4>El "lado oscuro" de las fortalezas</h4>
+<p>Toda fortaleza tiene un modo de sobreutilización que la convierte en debilidad. No porque la fortaleza sea mala, sino porque aplicada en exceso o en el contexto equivocado, genera problemas.</p>
+<h4>Ejemplos de sobreutilización</h4>
+<ul>
+  <li><strong>Analista en exceso →</strong> Parálisis por análisis: nunca decide porque siempre necesita más datos.</li>
+  <li><strong>Catalizador en exceso →</strong> Comienza demasiadas cosas y no termina ninguna.</li>
+  <li><strong>Cumplidor en exceso →</strong> Perfeccionismo que retrasa entregas o agota al equipo.</li>
+  <li><strong>Empático en exceso →</strong> Absorbe el dolor ajeno hasta afectar su propio bienestar.</li>
+  <li><strong>Líder en exceso →</strong> No delega, centraliza decisiones y crea dependencia.</li>
+  <li><strong>Optimista en exceso →</strong> Ignora señales de alerta y riesgos reales.</li>
+</ul>
+<h4>Cómo calibrar una fortaleza</h4>
+<p>La clave no es usar menos la fortaleza — es leer el contexto y saber cuándo "bajar el volumen":</p>
+<ul>
+  <li>¿Esta situación requiere mi fortaleza o la fortaleza opuesta?</li>
+  <li>¿Estoy usando esta fortaleza para el bien del equipo o para mi comodidad?</li>
+  <li>¿Qué me está diciendo el feedback de otros sobre cómo estoy usando esta fortaleza?</li>
+</ul>`,
+        reflect:['¿Alguna vez alguien te ha dicho que "te pasas" con algo? ¿Podría ser el exceso de una fortaleza?','¿En qué contextos sientes que tu fortaleza principal no es bienvenida o genera fricción?','¿Cómo podrías calibrar mejor esa fortaleza sin perder su esencia?'],
+        exercise:'<p><strong>Ejercicio: El dial de la fortaleza (15 min)</strong></p><ol><li>Dibuja un dial de volumen del 1 al 10 para tu fortaleza #1.</li><li>Describe cómo se ve esa fortaleza en nivel 3, nivel 6 y nivel 10.</li><li>Identifica 2 situaciones donde el nivel óptimo sería 3-5, y 2 donde sea 8-10.</li><li>Practica deliberadamente bajar el "dial" en una situación esta semana.</li></ol>'
+      },
+      {
+        id:'4-3',
+        title:'Tu historia de fortalezas: comunicar quién eres',
+        type:'📖 Lectura · 6 min',
+        desc:'Construye una narrativa auténtica sobre tu perfil y potencial',
+        content:`
+<h4>Por qué necesitas una historia de fortalezas</h4>
+<p>Las personas que pueden articular claramente sus fortalezas tienen ventaja en entrevistas, negociaciones, colaboraciones y relaciones. No se trata de "venderse" — se trata de ser claro y auténtico sobre lo que naturalmente aportarás.</p>
+<h4>Los 3 componentes de una historia de fortalezas</h4>
+<ul>
+  <li><strong>Identidad:</strong> "Soy alguien que naturalmente [describe tu fortaleza en acción]."</li>
+  <li><strong>Evidencia:</strong> "Un ejemplo concreto es cuando [situación + acción + resultado]."</li>
+  <li><strong>Valor:</strong> "Esto es útil en contextos donde [tipo de situaciones donde tu fortaleza brilla]."</li>
+</ul>
+<h4>Tu presentación de 60 segundos</h4>
+<p>Construye una presentación personal que incluya tus 3 fortalezas más dominantes y cómo se manifiestan en tu trabajo. No menciones el test — describe comportamientos concretos. El test es la herramienta; tú eres la persona.</p>
+<h4>Compartir tu perfil con otros</h4>
+<p>Compartir tu perfil HIGH5 con tu equipo, jefe o pareja no es vanidad — es generosidad: les das información concreta sobre cómo trabajar mejor contigo. Acompáñalo siempre con curiosidad genuina sobre el perfil de ellos.</p>`,
+        reflect:['Si tuvieras que describirte en 3 fortalezas a alguien que no te conoce, ¿cuáles elegirías y por qué?','¿Hay alguna fortaleza de tu perfil que te cuesta reconocer públicamente? ¿Por qué?','¿Qué historia de tu vida ilustra mejor quién eres a través de tus fortalezas?'],
+        exercise:'<p><strong>Ejercicio: Escribe tu historia de fortalezas (20 min)</strong></p><ol><li>Elige tus 3 fortalezas más representativas.</li><li>Para cada una, escribe 1 historia real (2-3 oraciones) usando el formato: Situación → Fortaleza en acción → Resultado.</li><li>Combina las 3 historias en una presentación cohesiva de 2 minutos.</li><li>Compártela con alguien de confianza y pide feedback: ¿se reconocen en esa descripción?</li></ol>'
+      }
+    ]
+  }
+];
+
+// ── ACADEMY STATE ────────────────────────────────────────────────
+const acadDone = new Set();
+let openModules = new Set([1]);
+let activeLessonId = null;
+
+function buildAcademy(){
+  const grid = document.getElementById('module-grid');
+  grid.innerHTML = '';
+  ACADEMY_MODULES.forEach(mod=>{
+    const doneLessons = mod.lessons.filter(l=>acadDone.has(l.id)).length;
+    const card = document.createElement('div');
+    card.className='module-card';
+    card.id='mod-'+mod.id;
+    const isOpen = openModules.has(mod.id);
+    card.innerHTML=`
+      <div class="module-header" onclick="toggleModule(${mod.id})">
+        <div class="module-icon" style="background:${mod.color}22">${mod.icon}</div>
+        <div class="module-meta">
+          <div class="module-title">${mod.title}</div>
+          <div class="module-sub">${mod.sub} · ${doneLessons}/${mod.lessons.length} completadas</div>
+        </div>
+        <span class="module-badge ${mod.badgeClass}">${mod.badge==='free'?'Gratis':mod.badge==='core'?'Esencial':'Avanzado'}</span>
+        <span class="module-arrow${isOpen?' open':''}">▾</span>
+      </div>
+      <div class="module-body${isOpen?' open':''}">
+        <ul class="lesson-list">${mod.lessons.map(l=>`
+          <li class="lesson-item${acadDone.has(l.id)?' done':''}${activeLessonId===l.id?' active-lesson':''}" onclick="openLesson('${l.id}',${mod.id})">
+            <div class="lesson-num">${acadDone.has(l.id)?'✓':l.id.split('-')[1]}</div>
+            <div class="lesson-info">
+              <div class="lesson-title">${l.title}</div>
+              <div class="lesson-desc">${l.desc}</div>
+              <div class="lesson-meta"><span>📄 ${l.type}</span></div>
+            </div>
+            ${acadDone.has(l.id)?'<span class="lesson-check">✓</span>':''}
+          </li>`).join('')}
+        </ul>
+      </div>`;
+    grid.appendChild(card);
+  });
+  updateAcadProgress();
+}
+
+function toggleModule(id){
+  if(openModules.has(id)) openModules.delete(id);
+  else openModules.add(id);
+  buildAcademy();
+}
+
+function openLesson(lid, mid){
+  activeLessonId = lid;
+  const mod = ACADEMY_MODULES.find(m=>m.id===mid);
+  const les = mod.lessons.find(l=>l.id===lid);
+  const idx = mod.lessons.indexOf(les);
+  const prevLes = mod.lessons[idx-1];
+  const nextLes = mod.lessons[idx+1];
+  const nextMod = ACADEMY_MODULES[mid]; // next module
+  const pane = document.getElementById('lesson-pane');
+  pane.className='lesson-pane open';
+  pane.innerHTML=`
+    <div class="lp-label">Módulo ${mid} · Lección ${les.id.split('-')[1]}</div>
+    <div class="lp-title">${les.title}</div>
+    <div class="lp-body">${les.content}</div>
+    <div class="reflect-box">
+      <h4>🤔 Preguntas de reflexión</h4>
+      <ol>${les.reflect.map(r=>`<li>${r}</li>`).join('')}</ol>
+    </div>
+    <div class="exercise-box">
+      <h4>✍️ Ejercicio práctico</h4>
+      ${les.exercise}
+    </div>
+    <div class="lp-nav">
+      ${!acadDone.has(lid)?`<button class="btn btn-next" style="background:var(--green);border-color:var(--green)" onclick="markDone('${lid}',${mid})">✓ Marcar como completada</button>`:'<span style="color:var(--green);font-weight:600;font-size:14px">✓ Lección completada</span>'}
+      ${nextLes?`<button class="btn btn-back" onclick="openLesson('${nextLes.id}',${mid})">Siguiente lección →</button>`:
+        nextMod?`<button class="btn btn-back" onclick="openLesson('${nextMod.lessons[0].id}',${nextMod.id})">Siguiente módulo →</button>`:''}
+    </div>`;
+  pane.scrollIntoView({behavior:'smooth', block:'start'});
+  openModules.add(mid);
+  buildAcademy();
+}
+
+function markDone(lid, mid){
+  acadDone.add(lid);
+  openLesson(lid, mid);
+  buildAcademy();
+}
+
+function updateAcadProgress(){
+  const total = ACADEMY_MODULES.reduce((s,m)=>s+m.lessons.length,0);
+  document.getElementById('acad-pill').textContent=`${acadDone.size} / ${total} lecciones completadas`;
+  ACADEMY_MODULES.forEach((mod,i)=>{
+    const done = mod.lessons.filter(l=>acadDone.has(l.id)).length;
+    const pct = done/mod.lessons.length;
+    const circ = 125.7;
+    const offset = circ - pct*circ;
+    const ring = document.getElementById(`ring-${mod.id}`);
+    const lbl = document.getElementById(`ring${mod.id}-lbl`);
+    if(ring){ring.style.strokeDashoffset=offset}
+    if(lbl){lbl.textContent=`${done}/${mod.lessons.length} lecciones`}
+  });
+}
+</script>
+</body>
+</html>
